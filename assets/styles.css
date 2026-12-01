@@ -1039,3 +1039,7 @@ p.rv a{display:inline-block;padding:12px 6px;line-height:20px}
 .blatt .antwort{height:84px;border-bottom:1px solid var(--line);margin:6px 0 18px}
 .blatt-block{break-inside:avoid-page}
 @media print{.blatt-block{page-break-inside:avoid}.blatt .antwort{border-bottom:1px solid #000}}
+
+/* WA-049 (Web-Totalprüfung 01.12.): Etikett-/Hinweistexte nicht unter 14 px */
+.eyebrow,.k-badge,.k-ue,.k-chip,.termin-dauer{font-size:.875rem}
+.termin-dauer{font-size:.875rem!important}
