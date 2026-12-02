@@ -211,3 +211,21 @@
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot);
   else boot();
 })();
+
+/* WA-054 (Web-Totalprüfung): Links, die in einem neuen Tab öffnen, für Screenreader ankündigen (auch dynamisch erzeugte Terminzeilen). */
+(function () {
+  var T = " (öffnet in neuem Tab)";
+  function f() {
+    var l = document.querySelectorAll('a[target="_blank"]:not([data-ext])');
+    for (var i = 0; i < l.length; i++) {
+      var a = l[i]; a.setAttribute("data-ext", "1");
+      var tx = (a.textContent || "").toLowerCase(), al = (a.getAttribute("aria-label") || "").toLowerCase();
+      if (tx.indexOf("neuem tab") > -1 || tx.indexOf("neuen tab") > -1 || tx.indexOf("neues fenster") > -1 || al.indexOf("neu") > -1) continue;
+      var s = document.createElement("span"); s.className = "sr-only"; s.textContent = T; a.appendChild(s);
+    }
+  }
+  f();
+  if (window.MutationObserver && document.body) {
+    var t; new MutationObserver(function () { clearTimeout(t); t = setTimeout(f, 150); }).observe(document.body, { childList: true, subtree: true });
+  }
+})();
