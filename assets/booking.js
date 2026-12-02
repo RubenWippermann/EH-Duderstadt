@@ -16,7 +16,7 @@
 (function () {
   'use strict';
 
-  // Rechtssicherheit (§ 23 Abs. 2 SGB VII): BG/UK-Erstattung gilt NUR für Ersthelfer-Ausbildung,
+  // Rechtssicherheit (§ 23 Abs. 2 SGB VII): Erstattungs-Aussagen gelten NUR für Ersthelfer-Ausbildung,
   // Ersthelfer-Fortbildung und Erste Hilfe in Bildungs-/Betreuungseinrichtungen. Der geteilte Feed
   // liefert bg_uk_abrechenbar teils fälschlich true (Brandschutz, Betriebssani, Notfalltraining,
   // Lehrkräfte, Sanitätshelfer) → strengere Whitelist als zusätzliche Absicherung gegen eine
@@ -199,7 +199,6 @@
   function rowHTML(k) {
     var tags = [k.stadt];
     if (k.fuehrerschein_geeignet) tags.push('Führerschein');
-    if (istBgUk(k)) tags.push('BG/UK abrechenbar');
     if (k.mehrtaegig) tags.push('mehrtägig');
 
     var zeit  = k.uhrzeit ? esc(k.uhrzeit) + (k.uhrzeit_ende ? '–' + esc(k.uhrzeit_ende) : '') + ' Uhr' : '';
@@ -305,7 +304,6 @@
           artOptionen(artKeys, arten) + '</select>' : '') +
         (showStadt ? '<select class="tf-stadt" aria-label="Nach Ort filtern"><option value="">Alle Orte</option>' +
           stadtKeys.map(function (s) { return '<option value="' + esc(s) + '">' + esc(s) + '</option>'; }).join('') + '</select>' : '') +
-        (hasBg ? '<label class="tf-bg"><input type="checkbox" class="tf-bgchk"> Nur BG/UK-abrechenbar</label>' : '') +
         (hasFs ? '<label class="tf-bg"><input type="checkbox" class="tf-fschk"> Nur Führerschein-geeignet</label>' : '') +
         (hasWe ? '<label class="tf-bg"><input type="checkbox" class="tf-wechk"> Nur Wochenende</label>' : '') +
         '<span class="tf-count" aria-live="polite"></span></div>';

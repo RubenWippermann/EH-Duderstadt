@@ -166,7 +166,7 @@
     if (!/\/offene-kurse-worbis\/?$/.test(location.pathname)) return;
     var box = document.querySelector('[data-termine]');
     if (!box || !box.parentNode) return;
-    var kats = [['Alle', null], ['Führerschein', /Führerschein/i], ['Betrieb · BG/UK', /BG\/UK/i],
+    var kats = [['Alle', null], ['Führerschein', /Führerschein/i], ['Betrieb', /Betrieb/i],
                 ['Kinder & Bildung', /Kind|Baby|Bildungs|Kita/i], ['Brandschutz', /Brandschutz/i],
                 ['Sanitätsdienst & Lehrkräfte', /Sanit|Lehr/i]];
     var bar = document.createElement('div');
