@@ -565,11 +565,11 @@
         st.setAttribute('role', 'img');
         st.setAttribute('aria-label', n + ' von 5 Sternen');
         // Sterne in --warn (≥ 3:1 auf Weiß/Glas, Grafikkontrast) + sichtbares Textäquivalent in --muted (≥ 4,5:1)
-        st.style.cssText = 'color:var(--warn);font-size:1.05rem;letter-spacing:.08em';
+        st.style.cssText = 'color:var(--warn);font-size:var(--fs-lead);letter-spacing:.08em';
         var wert = mk('span', null, n + ' von 5'); wert.setAttribute('aria-hidden', 'true');
-        wert.style.cssText = 'color:var(--muted);font-size:.82rem;letter-spacing:0;font-weight:600;margin-left:10px';
+        wert.style.cssText = 'color:var(--muted);font-size:var(--fs-klein);letter-spacing:0;font-weight:600;margin-left:10px';
         var kopf = mk('div'); kopf.style.cssText = 'display:flex;align-items:center;flex-wrap:wrap'; kopf.appendChild(st); kopf.appendChild(wert);
-        var bq = mk('blockquote'); bq.style.cssText = 'margin:12px 0 14px;font-size:1rem;color:var(--ink-2)';
+        var bq = mk('blockquote'); bq.style.cssText = 'margin:12px 0 14px;font-size:var(--fs-base);color:var(--ink-2)';
         var t = String(b.text || '');
         if (t.length > 280) {
           var cut = t.slice(0, 280).replace(/\s+\S*$/, '');
