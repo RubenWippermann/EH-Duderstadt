@@ -1044,3 +1044,8 @@ p.rv a{display:inline-block;padding:12px 6px;line-height:20px}
 .eyebrow,.k-badge,.k-ue,.k-chip,.termin-dauer{font-size:var(--fs-text)}
 .termin-dauer{font-size:.875rem!important}
 button,input,select,textarea{font-family:inherit}
+
+/* Z20 (05.12.): KI-Kennzeichnung dezent (Wortlaut unveraendert, Art. 50 KI-VO): 0,75 rem, --muted (>= 4,5:1 hell/dunkel), keine Kartenflaeche um Bild+Zeile */
+.ki-hinweis{font-size:.75rem!important;line-height:1.4;color:var(--muted)!important;opacity:1!important;margin:.35rem 0 0!important}
+.illu-card:has(>.ki-hinweis){padding:0;border:0;background:none;box-shadow:none;border-radius:0}
+.hero2-media .ki-hinweis{color:#CFC6BF!important;padding:0 12px 8px;margin:0!important;text-align:right}
