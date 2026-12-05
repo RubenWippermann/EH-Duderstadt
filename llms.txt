@@ -72,5 +72,5 @@ Ausführliche Fassung: https://www.erstehilfe-duderstadt.de/llms-full.txt
 - [Impressum](https://www.erstehilfe-duderstadt.de/impressum/) · [Datenschutz](https://www.erstehilfe-duderstadt.de/datenschutz/) · [AGB](https://www.erstehilfe-duderstadt.de/agb/) · [Widerruf](https://www.erstehilfe-duderstadt.de/widerruf/)
 
 ## Technik
-- Statische Website; Kurstermine und Formulare laufen live gegen die Kursverwaltung unter https://software-wippermann.de (öffentliche, CORS-freigegebene JSON-API).
+- Kurstermine sind online direkt buchbar.
 - Kein Tracking, keine Marketing-Cookies, keine externen Ressourcen.

@@ -3,10 +3,3 @@
 # bewegung_zuletzt=2026-11-14
 # unveraendert_seit_tagen=8
 # spaetester_termin=2027-12-19
-# quelle=https://software-wippermann.de/api/kurse?org=bww
-# Regel: Ist die Zeit oben älter als 48 Stunden, sind die Termine nicht mehr
-# belastbar. Dann neu bauen — oder abschalten: OHNE_TERMIN_LD=1 python3 build.py
-# Gegen eingefrorenen Feed: unveraendert_seit_tagen zählt NEU-oder-GEÄNDERT je
-# Termin-ID; reines Wegfallen (Zeitablauf) setzt die Uhr NICHT zurück. Bleibt die
-# Zahl groß, während die Zeit oben frisch aussieht, liefert der Feed nichts Neues.
-# Prüfen: python3 build/pruefe-termin-frische.py
