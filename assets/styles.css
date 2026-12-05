@@ -1040,7 +1040,7 @@ p.rv a{display:inline-block;padding:12px 6px;line-height:20px}
 .blatt-block{break-inside:avoid-page}
 @media print{.blatt-block{page-break-inside:avoid}.blatt .antwort{border-bottom:1px solid #000}}
 
-/* WA-049 (Web-Totalprüfung 01.12.): Etikett-/Hinweistexte nicht unter 14 px */
+/* WA-049 (Web-Totalprüfung 01.12.): Etikett-/Hinweistexte nicht unter 14 px | AUSNAHME: KI-Kennzeichnung (.ki-hinweis) 0,75 rem bei Kontrast >= 4,5:1 (Ruben 05.12.2026, Z20) – nicht zurückdrehen */
 .eyebrow,.k-badge,.k-ue,.k-chip,.termin-dauer{font-size:var(--fs-text)}
 .termin-dauer{font-size:.875rem!important}
 button,input,select,textarea{font-family:inherit}
@@ -1049,3 +1049,5 @@ button,input,select,textarea{font-family:inherit}
 .ki-hinweis{font-size:.75rem!important;line-height:1.4;color:var(--muted)!important;opacity:1!important;margin:.35rem 0 0!important}
 .illu-card:has(>.ki-hinweis){padding:0;border:0;background:none;box-shadow:none;border-radius:0}
 .hero2-media .ki-hinweis{color:#CFC6BF!important;padding:0 12px 8px;margin:0!important;text-align:right}
+/* Z20b (05.12.): Startseite Desktop: Hero-Bildkasten hängt an der Bildhöhe statt die Spaltenhöhe zu füllen (keine leere dunkle Fläche unter dem Bild) */
+@media (min-width:1024px){.hero2-media{align-self:center}}
