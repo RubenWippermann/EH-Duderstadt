@@ -72,5 +72,6 @@ Ausführliche Fassung: https://www.erstehilfe-duderstadt.de/llms-full.txt
 - [Impressum](https://www.erstehilfe-duderstadt.de/impressum/) · [Datenschutz](https://www.erstehilfe-duderstadt.de/datenschutz/) · [AGB](https://www.erstehilfe-duderstadt.de/agb/) · [Widerruf](https://www.erstehilfe-duderstadt.de/widerruf/)
 
 ## Technik
+- Betreiber dieser Website ist Personal Paramedic e.K. Die offenen Kurse in Worbis veranstaltet die BWW UG (haftungsbeschränkt); sie ist bei diesen Kursen der Vertragspartner (laut Impressum und Terminseite).
 - Kurstermine sind online direkt buchbar.
 - Kein Tracking, keine Marketing-Cookies, keine externen Ressourcen.
