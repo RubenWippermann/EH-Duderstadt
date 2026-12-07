@@ -54,6 +54,7 @@ Ausführliche Fassung: https://www.erstehilfe-duderstadt.de/llms-full.txt
 - [Offene Termine buchen](https://www.erstehilfe-duderstadt.de/offene-kurse-worbis/)
 - [Kurs vor Ort anfragen](https://www.erstehilfe-duderstadt.de/inhouse-kurse/)
 - [Dozent:in werden](https://www.erstehilfe-duderstadt.de/dozent-werden/)
+- [Herzstillstand in Duderstadt: Prüfen, 112, drücken, AED](https://www.erstehilfe-duderstadt.de/ratgeber/wiederbelebung-aed-erste-hilfe/)
 - [Ratgeber: Betrieblicher Ersthelfer werden](https://www.erstehilfe-duderstadt.de/ratgeber/betrieblicher-ersthelfer/) — Pflichtzahl (§ 26 DGUV Vorschrift 1), Ablauf, Zwei-Jahres-Frist
 - [Ratgeber: Erste-Hilfe-Auffrischung alle 2 Jahre](https://www.erstehilfe-duderstadt.de/ratgeber/erste-hilfe-auffrischung/) — Fortbildungsfrist (§ 26 Abs. 3 DGUV Vorschrift 1), Folge bei Fristüberschreitung, Kosten
 - [Ratgeber: Erste Hilfe in Kita & Kindergarten](https://www.erstehilfe-duderstadt.de/ratgeber/erste-hilfe-kita/) — Pflichten für Betreuungseinrichtungen, Kindernotfall-Kursformat (EHB)
