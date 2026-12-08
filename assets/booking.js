@@ -182,11 +182,14 @@
   var BWW_NAME = 'BWW UG (haftungsbeschränkt)';
   var VERANSTALTER = { bww: BWW_NAME, pepa: 'Personal Paramedic e.K.', 'personal-paramedic': 'Personal Paramedic e.K.', euroblood: 'Euroblood UG' };
   function veranstalterName(k) { var m = /[?&]org=([a-z0-9-]+)/.exec(k.buchungs_url || ''); return (m && VERANSTALTER[m[1]]) || ''; }
-  var BWW_BLOCK = '<p class="termine-veranst">Veranstalter und Vertragspartner: ' + BWW_NAME + ', Worbiser Straße 2, 37115 Duderstadt. ' +
+  var BWW_BLOCK = '<p class="termine-veranst">' + (location.pathname.indexOf('/offene-kurse-worbis') === 0
+    ? 'Offene Erste-Hilfe-Kurse in Worbis. Veranstalter und Vertragspartner ist die ' + BWW_NAME + ', Worbiser Straße 2, 37115 Duderstadt, Amtsgericht Göttingen HRB 207725, Geschäftsführer Ruben Wippermann. Diese Website wird von Personal Paramedic e.K. betrieben; Ihren Vertrag für diese Kurse schließen Sie mit der BWW UG. '
+    : 'Veranstalter und Vertragspartner: ' + BWW_NAME + ', Worbiser Straße 2, 37115 Duderstadt. ') +
     '<a href="https://www.multiplikatorenstelle.de/impressum/" rel="noopener">Impressum des Veranstalters</a>. Es gelten die ' +
     '<a href="https://www.multiplikatorenstelle.de/agb/" rel="noopener">AGB</a> und die ' +
     '<a href="https://www.multiplikatorenstelle.de/widerruf/" rel="noopener">Widerrufsbelehrung</a> des Veranstalters. ' +
-    'Preis je Termin laut Zeile. Diese Website vermittelt den Kurs im Namen des Veranstalters.</p>';
+    'Preis je Termin laut Zeile. Diese Website vermittelt den Kurs im Namen des Veranstalters. ' +
+    'Kontakt für Fragen zu diesen Kursen: Telefon <a href="tel:+4955277487518">05527 7487518</a>, E-Mail <a href="mailto:info@multiplikatorenstelle.de">info@multiplikatorenstelle.de</a>.</p>';
 
   // Dauer je Kursart (Quelle: data.py KURSE[].ue, wie die Kursseiten); unbekannte Kursart -> keine Zeile
   var DAUER = { EHA: '9 Unterrichtseinheiten · 1 Tag', EHF: '9 Unterrichtseinheiten · 1 Tag', EHB: '9 Unterrichtseinheiten · 1 Tag',
