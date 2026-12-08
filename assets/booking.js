@@ -237,7 +237,7 @@
     url = withUtm(url);
     return '<a class="termin-row" href="' + esc(url) + '"' +
       ' data-termin-id="' + esc(k.id || '') + '" data-titel="' + esc(label(titelAnzeige(k.titel))) + '">' +
-      inner + '<span class="termin-cta">Zur Buchung →</span></a>';
+      inner + '<span class="termin-cta">' + (/[?&]org=bww(&|$)/.test(url) ? 'Zur Buchung bei der BWW UG →' : 'Zur Buchung →') + '</span></a>';
   }
 
   // Grosse Terminlisten in Scheiben rendern: erste Zeilen sofort (LCP/Interaktion), Rest in
