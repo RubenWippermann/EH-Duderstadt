@@ -816,7 +816,7 @@ button,input,select,textarea{font-family:inherit}
 /* Z20 (05.12.): KI-Kennzeichnung dezent (Wortlaut unveraendert, Art. 50 KI-VO): 0,75 rem, --muted (>= 4,5:1 hell/dunkel), keine Kartenflaeche um Bild+Zeile */
 .ki-hinweis{font-size:.75rem!important;line-height:1.4;color:var(--muted)!important;opacity:1!important;margin:.35rem 0 0!important}
 .illu-card:has(>.ki-hinweis){padding:0;border:0;background:none;box-shadow:none;border-radius:0}
-.hero2-media .ki-hinweis{color:#CFC6BF!important;color:oklch(83.19% 0.014 60.53)!important;padding:0 12px 8px;margin:0!important;text-align:right}
+.hero2-media .ki-hinweis{color:#6B625C!important;color:oklch(83.19% 0.014 60.53)!important;padding:0 12px 8px;margin:0!important;text-align:right}
 /* Z20b (05.12.): Startseite Desktop: Hero-Bildkasten hängt an der Bildhöhe statt die Spaltenhöhe zu füllen (keine leere dunkle Fläche unter dem Bild) */
 @media (min-width:1024px){.hero2-media{align-self:center}}
 
@@ -826,3 +826,13 @@ button,input,select,textarea{font-family:inherit}
 .foot-brand .brand-txt,.foot-brand .brand-txt>*{white-space:normal;min-width:0}
 /* dezente Bewegung (Ruben 11.12.), nur ohne reduced-motion */
 @media(prefers-reduced-motion:no-preference){.btn{transition:transform .18s ease,box-shadow .18s ease,background-color .18s ease}.btn:active{transform:scale(.97)}@media(hover:hover){.btn:hover{transform:translateY(-2px)}}details[open]>:not(summary){animation:wm-auf .28s ease both}@keyframes wm-auf{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}}
+
+/* 08.12.: Hero-Illustration bekommt am Desktop die breitere Spalte; Illustrationen erscheinen beim Scrollen ruhig (nur Deckkraft/Transform, aus bei reduzierter Bewegung) */
+@media (min-width:1024px){.hero2-grid{grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr)}}
+@supports (animation-timeline:view()){@media (prefers-reduced-motion:no-preference){
+  main img.illu:not(.rv img){animation:illu-rein linear both;animation-timeline:view();animation-range:entry 0% entry 55%}
+  @keyframes illu-rein{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}
+}}
+/* 08.12.: Kurskarten zeigen eine Illustration im Haus-Stil statt kleiner Strich-Icons */
+.k-bild{display:block;width:100%;height:150px;object-fit:contain;object-position:50% 100%;margin:0 0 14px;transition:transform .25s var(--ease)}
+@media (hover:hover) and (prefers-reduced-motion:no-preference){a.kurs-card:hover .k-bild{transform:translateY(-3px)}}
