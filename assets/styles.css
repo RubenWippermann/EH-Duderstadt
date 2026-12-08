@@ -594,7 +594,7 @@ tr:last-child td{border-bottom:0}
 .site-footer{background:var(--bg-soft);border-top:1px solid var(--line);padding:clamp(46px,5vw,72px) 0 0;margin-top:0}
 .foot-grid{display:grid;grid-template-columns:1.7fr 1fr 1fr 1fr;gap:36px}
 @media (max-width:900px){.foot-grid{grid-template-columns:1fr 1fr}}
-@media (max-width:560px){.foot-grid{grid-template-columns:1fr}}
+@media (max-width:560px){.foot-grid{grid-template-columns:minmax(0,1fr)}}
 .foot-brand p{color:var(--muted);font-size:var(--fs-text);max-width:38ch}
 .foot-brand .brand{margin-bottom:16px}
 .foot-contact{display:flex;flex-direction:column;gap:0;font-size:var(--fs-text);margin-top:16px}
@@ -1051,3 +1051,8 @@ button,input,select,textarea{font-family:inherit}
 .hero2-media .ki-hinweis{color:#CFC6BF!important;padding:0 12px 8px;margin:0!important;text-align:right}
 /* Z20b (05.12.): Startseite Desktop: Hero-Bildkasten hängt an der Bildhöhe statt die Spaltenhöhe zu füllen (keine leere dunkle Fläche unter dem Bild) */
 @media (min-width:1024px){.hero2-media{align-self:center}}
+
+/* Fuss: Logo-Zeile darf auf schmalen Handys umbrechen, sonst 12 px Seitwaertsscrollen bei 360 px */
+.foot-grid>*{min-width:0}
+.foot-brand .brand{flex-wrap:wrap}
+.foot-brand .brand-txt,.foot-brand .brand-txt>*{white-space:normal;min-width:0}
