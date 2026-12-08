@@ -6,115 +6,100 @@
 
   /* ---------- Seitenübergänge ---------- */
   @view-transition { navigation: auto; }
-  .site-header { view-transition-name: fx-head; }
-  ::view-transition-old(root) { animation: fx-page-out 200ms cubic-bezier(.4,0,1,1) both; }
-  ::view-transition-new(root) { animation: fx-page-in 420ms cubic-bezier(.16,1,.3,1) both; }
+  .site-header {view-transition-name: fx-head}
+  ::view-transition-old(root) {animation: fx-page-out 200ms cubic-bezier(.4,0,1,1) both}
+  ::view-transition-new(root) {animation: fx-page-in 420ms cubic-bezier(.16,1,.3,1) both}
   @keyframes fx-page-out { to { opacity: 0; transform: translateY(-6px); } }
   @keyframes fx-page-in { from { opacity: 0; transform: translateY(14px); } }
 
   /* ---------- Lese-Fortschritt: Glut-Verlauf ---------- */
-  .fx-progress { position: fixed; top: 0; left: 0; right: 0; height: 3px; z-index: 120; pointer-events: none;
-    background: linear-gradient(90deg, #FFB020, #EA580C 55%, #C2410C); transform-origin: 0 50%; transform: scaleX(0);
-    box-shadow: 0 0 12px rgba(234,88,12,.6); }
+  .fx-progress {position: fixed;top: 0;left: 0;right: 0;height: 3px;z-index: 120;pointer-events: none;background: linear-gradient(90deg, #FFB020, #EA580C 55%, #C2410C);background:linear-gradient(90deg in oklch, oklch(81.31% 0.165 75.04), oklch(64.61% 0.1943 41.12) 55%, oklch(55.34% 0.1739 38.4));transform-origin: 0 50%;transform: scaleX(0);box-shadow: 0 0 12px rgba(234,88,12,.6);box-shadow:0 0 12px oklch(64.61% 0.1943 41.12 / 0.6)}
 
   /* ---------- Hero: Sonnenaufgang, Fachwerk, Lichtkegel, Wort-Auftritt ---------- */
-  .fx-hero { position: relative; }
-  .fx-hero > .wrap { position: relative; z-index: 1; }
-  .page-hero .fx-fachwerk { display: none; }
-  .fx-sun { position: absolute; inset: 0; pointer-events: none; z-index: 0; overflow: hidden; }
-  .fx-fachwerk { position: absolute; right: -2%; top: 6%; width: min(46%, 560px); height: auto; color: #EA580C; opacity: .22;
-    animation: fx-draw 400ms ease-out; }
-  .fx-fachwerk path { fill: none; stroke: currentColor; stroke-width: 3; stroke-linecap: square; }
+  .fx-hero {position: relative}
+  .fx-hero > .wrap {position: relative;z-index: 1}
+  .page-hero .fx-fachwerk {display: none}
+  .fx-sun {position: absolute;inset: 0;pointer-events: none;z-index: 0;overflow: hidden}
+  .fx-fachwerk {position: absolute;right: -2%;top: 6%;width: min(46%, 560px);height: auto;color: #EA580C;color:oklch(64.61% 0.1943 41.12);opacity: .22;animation: fx-draw 400ms ease-out}
+  .fx-fachwerk path {fill: none;stroke: currentColor;stroke-width: 3;stroke-linecap: square}
   @keyframes fx-draw { from { opacity: 0; } }
-  @media (max-width: 760px) { .fx-fachwerk { width: 70%; top: 2%; opacity: .14; } }
+  @media (max-width: 760px) { .fx-fachwerk {width: 70%;top: 2%;opacity: .14}}
 
 
   /* H1: Text ist von Anfang an sichtbar und lesbar. Der wortweise Auftritt ist nur Verfeinerung:
      Startzustand .55 Deckkraft + 0,3 em tiefer (fx-pre, von fx.js gesetzt), Übergang über transform/opacity, kein Blur. */
-  .fx-on .hero h1 { animation: none; }
-  .fx-word { display: inline-block; white-space: normal; max-width: 100%; overflow-wrap: anywhere; }
-  .fx-split.fx-pre .fx-word { opacity: .55; transform: translate3d(0, .3em, 0); }
-  .fx-split:not(.fx-pre):not(.fx-done) .fx-word { transition: opacity 520ms cubic-bezier(.16,1,.3,1) calc(var(--i) * 60ms), transform 520ms cubic-bezier(.16,1,.3,1) calc(var(--i) * 60ms); }
+  .fx-on .hero h1 {animation: none}
+  .fx-word {display: inline-block;white-space: normal;max-width: 100%;overflow-wrap: anywhere}
+  .fx-split.fx-pre .fx-word {opacity: .55;transform: translate3d(0, .3em, 0)}
+  .fx-split:not(.fx-pre):not(.fx-done) .fx-word {transition: opacity 520ms cubic-bezier(.16,1,.3,1) calc(var(--i) * 60ms), transform 520ms cubic-bezier(.16,1,.3,1) calc(var(--i) * 60ms)}
   /* Hero-Elemente: nie unsichtbar am Start. Eyebrow/Sub/Trust: Startwert .55 Deckkraft + 10 px tiefer, sofort (ohne Verzögerung,
      ohne fill-mode backwards), 600 ms. CTA und Termin-Panel: nur transform, kein Opacity-Effekt. Kein fx-on bei reduced-motion;
      fx-calm (saveData/2g, von fx.js gesetzt) schaltet die Bewegung ab. */
-  .fx-on :is(.hero, .page-hero) :is(.eyebrow, .hero-sub, .hero-trust, .lead) { animation: fx-up-soft 600ms cubic-bezier(.16,1,.3,1); }
-  .fx-on :is(.hero, .page-hero) :is(.hero-actions, .hero-panel) { animation: fx-up-move 600ms cubic-bezier(.16,1,.3,1); }
-  .fx-calm :is(.hero, .page-hero) :is(.eyebrow, .hero-sub, .hero-trust, .lead, .hero-actions, .hero-panel) { animation: none; }
+  .fx-on :is(.hero, .page-hero) :is(.eyebrow, .hero-sub, .hero-trust, .lead) {animation: fx-up-soft 600ms cubic-bezier(.16,1,.3,1)}
+  .fx-on :is(.hero, .page-hero) :is(.hero-actions, .hero-panel) {animation: fx-up-move 600ms cubic-bezier(.16,1,.3,1)}
+  .fx-calm :is(.hero, .page-hero) :is(.eyebrow, .hero-sub, .hero-trust, .lead, .hero-actions, .hero-panel) {animation: none}
   @keyframes fx-up-soft { from { opacity: .55; transform: translate3d(0, 10px, 0); } }
   @keyframes fx-up-move { from { transform: translate3d(0, 10px, 0); } }
 
   /* ---------- Live-Punkt: Puls-Ringe ---------- */
-  .live-dot:not(.is-fallback) i { position: relative; animation: none; box-shadow: none; }
-  .live-dot:not(.is-fallback) i::before, .live-dot:not(.is-fallback) i::after { content: ""; position: absolute; inset: 0; border-radius: 50%;
-    background: var(--ok, #15803d); opacity: 0; transform: scale(1); pointer-events: none; animation: fx-ring 2.6s cubic-bezier(.2,.6,.3,1) infinite; }
-  .live-dot:not(.is-fallback) i::after { animation-delay: 1.3s; }
+  .live-dot:not(.is-fallback) i {position: relative;animation: none;box-shadow: none}
+  .live-dot:not(.is-fallback) i::before, .live-dot:not(.is-fallback) i::after {content: "";position: absolute;inset: 0;border-radius: 50%;background: var(--ok, #15803d);opacity: 0;transform: scale(1);pointer-events: none;animation: fx-ring 2.6s cubic-bezier(.2,.6,.3,1) infinite}@supports (color:oklch(0% 0 0)){.live-dot:not(.is-fallback) i::before, .live-dot:not(.is-fallback) i::after{background:var(--ok, oklch(52.73% 0.1371 150.07))}}
+  .live-dot:not(.is-fallback) i::after {animation-delay: 1.3s}
   @keyframes fx-ring { 0% { opacity: .55; transform: scale(1); } 100% { opacity: 0; transform: scale(3.6); } }
 
   /* ---------- Termin-Karten: gestaffelter Einflug (Klasse setzt das JS pro neue Zeile) ---------- */
-  .termin-row.fx-fly { animation: fx-fly 400ms cubic-bezier(.16,1,.3,1) backwards; animation-delay: calc(var(--fi, 0) * 50ms); }
+  .termin-row.fx-fly {animation: fx-fly 400ms cubic-bezier(.16,1,.3,1) backwards;animation-delay: calc(var(--fi, 0) * 50ms)}
   @keyframes fx-fly { from { opacity: 0; transform: translate3d(0, 22px, 0) scale(.98); } }
 
   /* Glut-Glanz beim Hover (nur Maus) */
   @media (hover: hover) and (pointer: fine) {
-    a.termin-row { position: relative; }
-    a.termin-row::before { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; opacity: 0; transition: opacity 260ms ease;
-      background: radial-gradient(260px circle at var(--gx, 20%) 50%, rgba(251,146,60,.20), rgba(251,146,60,0) 70%); }
-    a.termin-row:hover::before { opacity: 1; }
-    a.termin-row:hover { box-shadow: 0 16px 34px -16px rgba(234,88,12,.5); }
-  }
+    a.termin-row {position: relative}
+    a.termin-row::before {content: "";position: absolute;inset: 0;border-radius: inherit;pointer-events: none;opacity: 0;transition: opacity 260ms ease;background: radial-gradient(260px circle at var(--gx, 20%) 50%, rgba(251,146,60,.20), rgba(251,146,60,0) 70%)}@supports (background:linear-gradient(in oklch,red,blue)){a.termin-row::before{background:radial-gradient(in oklch,260px circle at var(--gx, 20%) 50%, oklch(75.76% 0.159 55.93 / 0.2), oklch(75.76% 0.159 55.93 / 0) 70%)}}
+    a.termin-row:hover::before {opacity: 1}
+    a.termin-row:hover {box-shadow: 0 16px 34px -16px rgba(234,88,12,.5);box-shadow:0 16px 34px -16px oklch(64.61% 0.1943 41.12 / 0.5)}}
 
   /* ---------- Überschriften: Glut-Linie zeichnet sich (absolut, kein Layout-Sprung) ---------- */
-  .section-head h2 { position: relative; }
-  .section-head h2::after { content: ""; position: absolute; left: 0; bottom: -10px; width: 72px; height: 4px; border-radius: var(--r-xs);
-    background: linear-gradient(90deg, #FFB020, #EA580C); transform: scaleX(0); transform-origin: 0 50%;
-    transition: transform 450ms cubic-bezier(.16,1,.3,1); pointer-events: none; }
-  .section-head.center h2::after { left: 50%; margin-left: -36px; transform-origin: 50% 50%; }
-  .section-head.fx-in h2::after { transform: scaleX(1); }
+  .section-head h2 {position: relative}
+  .section-head h2::after {content: "";position: absolute;left: 0;bottom: -10px;width: 72px;height: 4px;border-radius: var(--r-xs);background: linear-gradient(90deg, #FFB020, #EA580C);background:linear-gradient(90deg in oklch, oklch(81.31% 0.165 75.04), oklch(64.61% 0.1943 41.12));transform: scaleX(0);transform-origin: 0 50%;transition: transform 450ms cubic-bezier(.16,1,.3,1);pointer-events: none}
+  .section-head.center h2::after {left: 50%;margin-left: -36px;transform-origin: 50% 50%}
+  .section-head.fx-in h2::after {transform: scaleX(1)}
 
   /* ---------- Karten: 3D-Neigung + Glut-Reflex (nur Maus/Trackpad) ---------- */
-  .fx-tilt { position: relative; transform-style: preserve-3d; }
-  .js .rv.in.fx-tilt { transition-delay: 0ms !important; }
-  .fx-tilt.fx-tilt-on { transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateY(-6px) scale(1.012) !important;
-    transition: transform 90ms ease-out !important; }
+  .fx-tilt {position: relative;transform-style: preserve-3d}
+  .js .rv.in.fx-tilt {transition-delay: 0ms !important}
+  .fx-tilt.fx-tilt-on {transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateY(-6px) scale(1.012) !important;transition: transform 90ms ease-out !important}
   /* Schatten und Rahmen-Hervorhebung liegen auf ::after und blenden nur per opacity ein (statt box-shadow/border-color zu animieren) */
-  .fx-tilt::after { content: ""; position: absolute; inset: -1px; border-radius: inherit; pointer-events: none; z-index: 2;
-    border: 1px solid var(--o-300, #FDBA74); box-shadow: 0 28px 56px -20px rgba(234,88,12,.5); opacity: 0; transition: opacity 250ms ease; }
-  .fx-tilt-on::after { opacity: 1; }
-  .fx-glare { position: absolute; inset: 0; border-radius: inherit; pointer-events: none; opacity: 0; transition: opacity 250ms ease; z-index: 3;
-    background: radial-gradient(320px circle at var(--gx, 50%) var(--gy, 0%), rgba(255,160,70,.26), rgba(255,160,70,0) 62%); }
-  .fx-tilt-on > .fx-glare { opacity: 1; }
+  .fx-tilt::after {content: "";position: absolute;inset: -1px;border-radius: inherit;pointer-events: none;z-index: 2;border: 1px solid var(--o-300, #FDBA74);box-shadow: 0 28px 56px -20px rgba(234,88,12,.5);box-shadow:0 28px 56px -20px oklch(64.61% 0.1943 41.12 / 0.5);opacity: 0;transition: opacity 250ms ease}@supports (color:oklch(0% 0 0)){.fx-tilt::after{border:1px solid var(--o-300, oklch(83.66% 0.1165 66.29))}}
+  .fx-tilt-on::after {opacity: 1}
+  .fx-glare {position: absolute;inset: 0;border-radius: inherit;pointer-events: none;opacity: 0;transition: opacity 250ms ease;z-index: 3;background: radial-gradient(320px circle at var(--gx, 50%) var(--gy, 0%), rgba(255,160,70,.26), rgba(255,160,70,0) 62%)}@supports (background:linear-gradient(in oklch,red,blue)){.fx-glare{background:radial-gradient(in oklch,320px circle at var(--gx, 50%) var(--gy, 0%), oklch(78.7% 0.1522 60.63 / 0.26), oklch(78.7% 0.1522 60.63 / 0) 62%)}}
+  .fx-tilt-on > .fx-glare {opacity: 1}
 
   /* ---------- Primäre Buttons: magnetisch + Glanzstreifen (Höhe/Padding unverändert) ---------- */
-  .fx-mag { position: relative; overflow: hidden; translate: var(--bx, 0px) var(--by, 0px);
-    transition: translate 200ms cubic-bezier(.2,.8,.2,1), transform .18s var(--ease, ease), box-shadow .2s var(--ease, ease), background .2s var(--ease, ease); }
-  .fx-mag::after { content: ""; position: absolute; inset: 0; pointer-events: none; transform: translateX(-130%) skewX(-18deg);
-    background: linear-gradient(100deg, transparent 30%, rgba(255,236,200,.5) 50%, transparent 70%); }
-  .fx-mag:hover::after { transform: translateX(130%) skewX(-18deg); transition: transform 720ms cubic-bezier(.2,.7,.2,1); }
+  .fx-mag {position: relative;overflow: hidden;translate: var(--bx, 0px) var(--by, 0px);transition: translate 200ms cubic-bezier(.2,.8,.2,1), transform .18s var(--ease, ease), box-shadow .2s var(--ease, ease), background .2s var(--ease, ease)}
+  .fx-mag::after {content: "";position: absolute;inset: 0;pointer-events: none;transform: translateX(-130%) skewX(-18deg);background: linear-gradient(100deg, transparent 30%, rgba(255,236,200,.5) 50%, transparent 70%);background:linear-gradient(100deg in oklch, transparent 30%, oklch(94.92% 0.0512 83.41 / 0.5) 50%, transparent 70%)}
+  .fx-mag:hover::after {transform: translateX(130%) skewX(-18deg);transition: transform 720ms cubic-bezier(.2,.7,.2,1)}
 
   /* ---------- Kennzahlen ---------- */
-  .fx-count { font-variant-numeric: tabular-nums; }
+  .fx-count {font-variant-numeric: tabular-nums}
 
   /* ---------- Bilder: Wisch-Auftritt ---------- */
-  .fx-wipe-pre { clip-path: inset(0 0 100% 0); }
-  .fx-wipe-pre.fx-in { clip-path: inset(0); transition: clip-path 400ms cubic-bezier(.16,1,.3,1); }
+  .fx-wipe-pre {clip-path: inset(0 0 100% 0)}
+  .fx-wipe-pre.fx-in {clip-path: inset(0);transition: clip-path 400ms cubic-bezier(.16,1,.3,1)}
 
   /* ---------- Footer: Spalten gestaffelt ---------- */
-  .fx-foot-pre > * { transform: translate3d(0, 22px, 0); }
-  .fx-foot-pre.fx-in > * { transform: none; transition: transform 360ms cubic-bezier(.16,1,.3,1); }
-  .fx-foot-pre.fx-in > *:nth-child(2) { transition-delay: 40ms; }
-  .fx-foot-pre.fx-in > *:nth-child(3) { transition-delay: 80ms; }
-  .fx-foot-pre.fx-in > *:nth-child(4) { transition-delay: 120ms; }
+  .fx-foot-pre > * {transform: translate3d(0, 22px, 0)}
+  .fx-foot-pre.fx-in > * {transform: none;transition: transform 360ms cubic-bezier(.16,1,.3,1)}
+  .fx-foot-pre.fx-in > *:nth-child(2) {transition-delay: 40ms}
+  .fx-foot-pre.fx-in > *:nth-child(3) {transition-delay: 80ms}
+  .fx-foot-pre.fx-in > *:nth-child(4) {transition-delay: 120ms}
 
   /* ---------- Gedrückt-Zustand (Touch und Maus): kurzes Einfedern, nur transform ---------- */
-  .card.hoverable:active, a.termin-row:active, .chip:active, .sticky-cta a:active, .nav-cta:active { transform: scale(.98); transition: transform 90ms ease-out; }
+  .card.hoverable:active, a.termin-row:active, .chip:active, .sticky-cta a:active, .nav-cta:active {transform: scale(.98);transition: transform 90ms ease-out}
 
   /* ---------- Aufklappen (FAQ/details): sanftes Einblenden des Inhalts, nur opacity ---------- */
-  .faq details[open] > :not(summary) { animation: fx-details-in 220ms ease-out; }
-  @keyframes fx-details-in { from { opacity: 0; } }
-}
+  .faq details[open] > :not(summary) {animation: fx-details-in 220ms ease-out}
+  @keyframes fx-details-in { from { opacity: 0; } }}
 
 /* Touch-Geräte: keine Maus-Effekte */
 @media (hover: none), (pointer: coarse) {
-  .fx-glare { display: none !important; }
-}
+  .fx-glare {display: none !important}}
