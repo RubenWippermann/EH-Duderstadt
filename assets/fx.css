@@ -54,7 +54,7 @@
   /* Glut-Glanz beim Hover (nur Maus) */
   @media (hover: hover) and (pointer: fine) {
     a.termin-row {position: relative}
-    a.termin-row::before {content: "";position: absolute;inset: 0;border-radius: inherit;pointer-events: none;opacity: 0;transition: opacity 260ms ease;background: radial-gradient(260px circle at var(--gx, 20%) 50%, rgba(251,146,60,.20), rgba(251,146,60,0) 70%)}@supports (background:linear-gradient(in oklch,red,blue)){a.termin-row::before{background:radial-gradient(in oklch,260px circle at var(--gx, 20%) 50%, oklch(75.76% 0.159 55.93 / 0.2), oklch(75.76% 0.159 55.93 / 0) 70%)}}
+    a.termin-row::before {content: "";position: absolute;inset: 0;border-radius: inherit;pointer-events: none;opacity: 0;transition: opacity 260ms ease;background: radial-gradient(260px circle at var(--gx, 20%) 50%, rgba(251,146,60,.20), rgba(251,146,60,0) 70%)}@supports (background:linear-gradient(in oklch,red,blue)){a.termin-row::before{background:radial-gradient(260px circle at var(--gx, 20%) 50% in oklch, oklch(75.76% 0.159 55.93 / 0.2), oklch(75.76% 0.159 55.93 / 0) 70%)}}
     a.termin-row:hover::before {opacity: 1}
     a.termin-row:hover {box-shadow: 0 16px 34px -16px rgba(234,88,12,.5);box-shadow:0 16px 34px -16px oklch(64.61% 0.1943 41.12 / 0.5)}}
 
@@ -71,7 +71,7 @@
   /* Schatten und Rahmen-Hervorhebung liegen auf ::after und blenden nur per opacity ein (statt box-shadow/border-color zu animieren) */
   .fx-tilt::after {content: "";position: absolute;inset: -1px;border-radius: inherit;pointer-events: none;z-index: 2;border: 1px solid var(--o-300, #FDBA74);box-shadow: 0 28px 56px -20px rgba(234,88,12,.5);box-shadow:0 28px 56px -20px oklch(64.61% 0.1943 41.12 / 0.5);opacity: 0;transition: opacity 250ms ease}@supports (color:oklch(0% 0 0)){.fx-tilt::after{border:1px solid var(--o-300, oklch(83.66% 0.1165 66.29))}}
   .fx-tilt-on::after {opacity: 1}
-  .fx-glare {position: absolute;inset: 0;border-radius: inherit;pointer-events: none;opacity: 0;transition: opacity 250ms ease;z-index: 3;background: radial-gradient(320px circle at var(--gx, 50%) var(--gy, 0%), rgba(255,160,70,.26), rgba(255,160,70,0) 62%)}@supports (background:linear-gradient(in oklch,red,blue)){.fx-glare{background:radial-gradient(in oklch,320px circle at var(--gx, 50%) var(--gy, 0%), oklch(78.7% 0.1522 60.63 / 0.26), oklch(78.7% 0.1522 60.63 / 0) 62%)}}
+  .fx-glare {position: absolute;inset: 0;border-radius: inherit;pointer-events: none;opacity: 0;transition: opacity 250ms ease;z-index: 3;background: radial-gradient(320px circle at var(--gx, 50%) var(--gy, 0%), rgba(255,160,70,.26), rgba(255,160,70,0) 62%)}@supports (background:linear-gradient(in oklch,red,blue)){.fx-glare{background:radial-gradient(320px circle at var(--gx, 50%) var(--gy, 0%) in oklch, oklch(78.7% 0.1522 60.63 / 0.26), oklch(78.7% 0.1522 60.63 / 0) 62%)}}
   .fx-tilt-on > .fx-glare {opacity: 1}
 
   /* ---------- Primäre Buttons: magnetisch + Glanzstreifen (Höhe/Padding unverändert) ---------- */
