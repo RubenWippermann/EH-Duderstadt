@@ -836,3 +836,6 @@ button,input,select,textarea{font-family:inherit}
 /* 08.12.: Kurskarten zeigen eine Illustration im Haus-Stil statt kleiner Strich-Icons */
 .k-bild{display:block;width:100%;height:150px;object-fit:contain;object-position:50% 100%;margin:0 0 14px;transition:transform .25s var(--ease)}
 @media (hover:hover) and (prefers-reduced-motion:no-preference){a.kurs-card:hover .k-bild{transform:translateY(-3px)}}
+.hero-points{list-style:none;padding:0;margin:14px 0 14px;display:grid;gap:8px;font-size:var(--fs-lead);font-weight:600}.hero-points li{display:flex;gap:10px;align-items:baseline}.hero-points li::before{content:"✓";color:var(--accent,currentColor)}
+.hero-kursort--kurz{font-size:var(--fs-base);margin:0 0 16px}.hero2 .hero-kursort .kursort-lang{display:none}
+.hero-details{padding-block:24px}.hero-details p{max-width:70ch;margin:0 0 12px;color:var(--ink-2)}
