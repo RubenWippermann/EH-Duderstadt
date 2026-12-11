@@ -229,3 +229,17 @@
     var t; new MutationObserver(function () { clearTimeout(t); t = setTimeout(f, 150); }).observe(document.body, { childList: true, subtree: true });
   }
 })();
+
+;(function(){/* Keine Textwände (Ruben 11.12.): lange Absatzfolgen klappen unter „Mehr Infos“ ein; Text bleibt im HTML. */
+function los(){var m=document.querySelector("main")||document.body;
+if(/(agb|datenschutz|impressum|widerruf|barriere)/i.test(location.pathname)||m.__mehr)return;m.__mehr=1;
+var st=document.createElement("style");st.textContent="details.mehr{margin:.25em 0 1em;text-align:inherit}details.mehr>summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center;gap:.4em;text-decoration:underline;text-underline-offset:3px}";document.head.appendChild(st);
+function passt(e){return e&&/^(P|UL|OL|H3|H4|TABLE|BLOCKQUOTE)$/.test(e.tagName)&&!e.querySelector("input,button,select,textarea,img,[data-termine]")&&!/(^| )(btn|knopf|stand|status|btn-row)/.test(e.className)}
+function w(e){return e.textContent.trim().split(/\s+/).length}
+m.querySelectorAll("h2").forEach(function(h){if(h.closest("details,form,nav,footer,aside,[role=dialog]"))return;
+var r=[],e=h.nextElementSibling;while(passt(e)){r.push(e);e=e.nextElementSibling}
+var start=r.length&&r[0].tagName==="P"&&w(r[0])<=70?1:0,rest=r.slice(start),n=rest.reduce(function(s,x){return s+w(x)},0);if(n<60)return;
+var d=document.createElement("details"),s=document.createElement("summary");d.className="mehr";s.textContent="Mehr Infos";d.appendChild(s);h.parentNode.insertBefore(d,rest[0]);rest.forEach(function(x){d.appendChild(x)})});
+function auf(){var t=location.hash&&document.getElementById(location.hash.slice(1));var d=t&&t.closest("details.mehr");if(d){d.open=true;t.scrollIntoView()}}
+auf();addEventListener("hashchange",auf);addEventListener("beforeprint",function(){document.querySelectorAll("details.mehr").forEach(function(d){d.open=true})})}
+document.readyState==="loading"?document.addEventListener("DOMContentLoaded",los):los()})();
