@@ -824,3 +824,5 @@ button,input,select,textarea{font-family:inherit}
 .foot-grid>*{min-width:0}
 .foot-brand .brand{flex-wrap:wrap}
 .foot-brand .brand-txt,.foot-brand .brand-txt>*{white-space:normal;min-width:0}
+/* dezente Bewegung (Ruben 11.12.), nur ohne reduced-motion */
+@media(prefers-reduced-motion:no-preference){.btn{transition:transform .18s ease,box-shadow .18s ease,background-color .18s ease}.btn:active{transform:scale(.97)}@media(hover:hover){.btn:hover{transform:translateY(-2px)}}details[open]>:not(summary){animation:wm-auf .28s ease both}@keyframes wm-auf{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}}
