@@ -23,7 +23,7 @@ Ausführliche Fassung: https://www.erstehilfe-duderstadt.de/llms-full.txt
 ## Kursformate
 - [Erste-Hilfe-Ausbildung (EHA)](https://www.erstehilfe-duderstadt.de/kurse/erste-hilfe-ausbildung/): Der Grundkurs — für Führerschein, Betrieb und Alltag. 9 Unterrichtseinheiten · 1 Tag, ab 30 €.
 - [Erste-Hilfe-Fortbildung (EHF)](https://www.erstehilfe-duderstadt.de/kurse/erste-hilfe-fortbildung/): Die Auffrischung für betriebliche Ersthelfer — alle zwei Jahre fällig. 9 Unterrichtseinheiten · 1 Tag, ab 50 €.
-- [Erste Hilfe für Bildungs- & Betreuungseinrichtungen (EHB)](https://www.erstehilfe-duderstadt.de/kurse/erste-hilfe-bildungseinrichtungen/): Speziell für Kita, Schule, Hort und Tagespflege. 9 Unterrichtseinheiten · 1 Tag, ab 50 €.
+- [Erste Hilfe für Bildungs- & Betreuungseinrichtungen (EHB)](https://www.erstehilfe-duderstadt.de/kurse/erste-hilfe-bildungseinrichtungen/): Speziell für Kita, Hort und Tagespflege. 9 Unterrichtseinheiten · 1 Tag, ab 50 €.
 - [Erste Hilfe für Babys & Kleinkinder (EHBK)](https://www.erstehilfe-duderstadt.de/kurse/erste-hilfe-baby-kind/): Der Abendkurs für Eltern, Großeltern und Paten. kompakter Abendkurs, ab 50 €.
 - [Brandschutzhelfer (BH)](https://www.erstehilfe-duderstadt.de/kurse/brandschutzhelfer/): Pflicht im Betrieb nach Gefährdungsbeurteilung — Theorie plus Löschübung. ca. 4 Stunden · Theorie & Praxis, ab 50 €.
 - [Notfalltraining (NFT)](https://www.erstehilfe-duderstadt.de/kurse/notfalltraining/): Für Praxen, Pflege und Teams mit echtem Notfallrisiko. 4 Stunden · praxisorientiert, ab 50 €.
