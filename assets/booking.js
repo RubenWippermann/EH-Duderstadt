@@ -183,7 +183,7 @@
   var VERANSTALTER = { bww: BWW_NAME, pepa: 'Personal Paramedic e.K.', 'personal-paramedic': 'Personal Paramedic e.K.', euroblood: 'Euroblood UG' };
   function veranstalterName(k) { var m = /[?&]org=([a-z0-9-]+)/.exec(k.buchungs_url || ''); return (m && VERANSTALTER[m[1]]) || ''; }
   var BWW_BLOCK = '<p class="termine-veranst">' + (location.pathname.indexOf('/offene-kurse-worbis') === 0
-    ? 'Offene Erste-Hilfe-Kurse in Worbis. Veranstalter und Vertragspartner ist die ' + BWW_NAME + ', Worbiser Straße 2, 37115 Duderstadt, Amtsgericht Göttingen HRB 207725, Geschäftsführer Ruben Wippermann. Diese Website wird von Personal Paramedic e.K. betrieben; Ihren Vertrag für diese Kurse schließen Sie mit der BWW UG. '
+    ? 'Offene Erste-Hilfe-Kurse in Worbis. Veranstalter und Vertragspartner ist die ' + BWW_NAME + ', Worbiser Straße 2, 37115 Duderstadt, Amtsgericht Göttingen HRB 207725, Geschäftsführer Ruben Wippermann. Diese Website wird von Personal Paramedic e.K. betrieben; Deinen Vertrag für diese Kurse schließt du mit der BWW UG. '
     : 'Veranstalter und Vertragspartner: ' + BWW_NAME + ', Worbiser Straße 2, 37115 Duderstadt. ') +
     '<a href="https://www.multiplikatorenstelle.de/impressum/" rel="noopener">Impressum des Veranstalters</a>. Es gelten die ' +
     '<a href="https://www.multiplikatorenstelle.de/agb/" rel="noopener">AGB</a> und die ' +
@@ -634,7 +634,7 @@
           if (status) {
             status.className = 'form-status is-error';
             status.textContent = (err && err.name === 'AbortError')
-              ? 'Wir haben keine Antwort erhalten. Ihre Anfrage ist möglicherweise angekommen. Bitte prüfen Sie Ihr Postfach oder rufen Sie uns an, bevor Sie erneut senden. Telefon: ' + TEL + '.'
+              ? 'Wir haben keine Antwort erhalten. Deine Anfrage ist möglicherweise angekommen. Bitte prüf dein Postfach oder ruf uns an, bevor du erneut sendest. Telefon: ' + TEL + '.'
               : 'Verbindung fehlgeschlagen. Bitte später erneut versuchen oder anrufen: ' + TEL + '.';
           }
           if (btn) { btn.disabled = false; btn.removeAttribute('aria-busy'); btn.textContent = orig; }

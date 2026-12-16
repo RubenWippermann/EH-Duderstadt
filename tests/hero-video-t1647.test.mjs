@@ -26,7 +26,7 @@ test('Hero-Text ohne Rechtsangaben; Angaben vollständig im kleinen Abschnitt da
   const d2 = [...css.matchAll(/\.hero2-media\{display:(\w+)/g)].pop();
   assert.equal(d2[1], 'flex', 'Hero-Video mobil ausgeblendet');
 });
-test('Hero siezt Kunden (Ihr Team / zu Ihnen)', () => {
-  assert.ok(!/euer Team|zu euch/.test(copy), 'Hero duzt Kunden');
-  assert.ok(copy.includes('Kurse für Ihr Team: wir kommen zu Ihnen') && copy.includes('Kurs für Ihr Team anfragen →'));
+test('Hero duzt Kunden (euer Team / zu euch)', () => {
+  assert.ok(!/Ihr Team|zu Ihnen/.test(copy), 'Hero siezt nicht');
+  assert.ok(copy.includes('Kurse für euer Team: wir kommen zu euch') && copy.includes('Kurs für euer Team anfragen →'));
 });
