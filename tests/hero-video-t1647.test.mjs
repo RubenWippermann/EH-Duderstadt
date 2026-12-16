@@ -13,7 +13,7 @@ test('Hero zeigt Video (muted loop playsinline, Poster, Datei vorhanden, Skript 
   assert.ok(v, 'kein Hero-Video');
   for (const a of ['muted', 'loop', 'playsinline', 'poster="/media/dud-01-hero.webp"', 'data-src="/media/hero-loop-dud.mp4"']) assert.ok(v[0].includes(a), a);
   assert.ok(existsSync(join(R, 'media', 'hero-loop-dud.mp4')));
-  assert.ok(html.includes('<script src="/assets/hero-video.js" defer></script>'));
+  assert.match(html, /<script src="\/assets\/hero-video\.js\?v=[0-9a-f]{8}" defer><\/script>/);
 });
 test('Hero-Text ohne Rechtsangaben; Angaben vollständig im kleinen Abschnitt darunter', () => {
   assert.ok(!/Veranstalter|Vertragspartner|Betreiber dieser Website/.test(copy), 'Rechtsangaben noch im Hero-Text');
@@ -25,4 +25,8 @@ test('Hero-Text ohne Rechtsangaben; Angaben vollständig im kleinen Abschnitt da
   assert.ok(m && Number(m[1]) <= 13, 'Rechtsangaben nicht <= 13 px');
   const d2 = [...css.matchAll(/\.hero2-media\{display:(\w+)/g)].pop();
   assert.equal(d2[1], 'flex', 'Hero-Video mobil ausgeblendet');
+});
+test('Hero siezt Kunden (Ihr Team / zu Ihnen)', () => {
+  assert.ok(!/euer Team|zu euch/.test(copy), 'Hero duzt Kunden');
+  assert.ok(copy.includes('Kurse für Ihr Team: wir kommen zu Ihnen') && copy.includes('Kurs für Ihr Team anfragen →'));
 });
