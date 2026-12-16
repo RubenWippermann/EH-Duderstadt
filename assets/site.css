@@ -158,3 +158,5 @@ html:root .termine-rows>.termin-row{content-visibility:visible}
 /* Kursart-Farben als Variablen (16.12.): wo ein Token passt, das Token */
 :root{--kc-eha:var(--o-700);--kc-ehb:var(--o-800);--kc-ehbk:var(--ok);--kc-ehf:var(--o-900);--kc-nft:var(--warn);--kc-bh:var(--err);--kc-bsg:var(--ink-2);--kc-bsa:var(--ink);--kc-lk1:var(--o-950);--kc-lk2:var(--muted);--kc-lkf:var(--o-900);--kc-lkbsq:var(--ok);--kc-lkbsas:var(--warn);--kc-lbeh:var(--o-700);--kc-lbehf:var(--o-800);--kc-sanh:var(--muted);}
 /* Stil2 16.12.: alle Bilder einer Seite gleiche Ecken und gleicher weißer Grund (Motive liegen auf Weiß) */.illu,.illu-round,.k-bild,.hero2-media{border-radius:var(--r-lg);background:#fff}
+.hero-video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#fff}.hero-video-pause{position:absolute;left:10px;bottom:10px;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:rgba(28,25,23,.6);color:#fff;font-size:16px;cursor:pointer}.hero-details{padding-block:16px}.hero-details p{font-size:13px;line-height:1.5;margin:0 0 8px}
+.hero2-media{display:flex}
