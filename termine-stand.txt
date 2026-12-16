@@ -1,6 +1,6 @@
-2026-12-10T21:26:06+00:00	80
+2026-12-16T13:05:33+00:00	78
 # startdate_ausgezeichnet=ja
-# bewegung_zuletzt=2026-12-10
+# bewegung_zuletzt=2026-12-16
 # unveraendert_seit_tagen=0
 # spaetester_termin=2027-12-19
 # quelle=https://software-wippermann.de/api/kurse?org=bww
