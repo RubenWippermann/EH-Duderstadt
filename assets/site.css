@@ -157,3 +157,4 @@ html:root:root:root body main .termin-art{color:var(--kc)!important;font-weight:
 html:root .termine-rows>.termin-row{content-visibility:visible}
 /* Kursart-Farben als Variablen (16.12.): wo ein Token passt, das Token */
 :root{--kc-eha:var(--o-700);--kc-ehb:var(--o-800);--kc-ehbk:var(--ok);--kc-ehf:var(--o-900);--kc-nft:var(--warn);--kc-bh:var(--err);--kc-bsg:var(--ink-2);--kc-bsa:var(--ink);--kc-lk1:var(--o-950);--kc-lk2:var(--muted);--kc-lkf:var(--o-900);--kc-lkbsq:var(--ok);--kc-lkbsas:var(--warn);--kc-lbeh:var(--o-700);--kc-lbehf:var(--o-800);--kc-sanh:var(--muted);}
+/* Stil2 16.12.: alle Bilder einer Seite gleiche Ecken und gleicher weißer Grund (Motive liegen auf Weiß) */.illu,.illu-round,.k-bild,.hero2-media{border-radius:var(--r-lg);background:#fff}
