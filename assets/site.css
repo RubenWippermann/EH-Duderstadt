@@ -164,3 +164,7 @@ html:root .termine-rows>.termin-row{content-visibility:visible}
 
 @media(max-width:760px){.crumbs a{min-width:44px;justify-content:center}}
 @media(min-width:761px){.chip{min-height:44px}.foot-bottom nav a{padding-inline:8px;margin-inline:-4px}.termine-veranst a[href^="tel:"],.panel-inhouse a,.termine-weiter a{padding-block:10.5px;margin-block:-10.5px}}@media(min-width:761px){.crumbs a{padding-inline:6px;margin-inline:-6px}}@media(min-width:1025px){.crumbs a{padding-block:11px;margin-block:-11px}}
+
+/* a11y 18.12.: Tippflaeche >=44 px (Kontakt): Padding mit gleichem negativem Gegenrand, Zeilenlage bleibt; unter 768 px haben Telefon- und Hinweis-Link schon min-height 44 */
+.consent a{padding-block:14px;margin-block:-14px}
+@media(min-width:768px){.form-hint a{padding-block:14px;margin-block:-14px}.card p a[href^="tel:"]{padding-block:10px;margin-block:-10px}}
