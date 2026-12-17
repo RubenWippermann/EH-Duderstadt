@@ -12,3 +12,4 @@ ol.schritte>li>b{background:var(--cta-a)}
 .eyebrow,.eyebrow::before{text-transform:none;letter-spacing:0}
 .eyebrow::before{content:none}
 .eyebrow{font-weight:620}
+:root .brand-txt small,:root .live-dot,:root .site-footer h3,:root th{text-transform:none;letter-spacing:0}

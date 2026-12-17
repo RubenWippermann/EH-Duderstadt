@@ -273,7 +273,7 @@
       return '<div class="termin-row is-full">' + inner +
         '<button type="button" class="termin-cta wl-open" data-termin="' + esc(k.id) + '"' +
         ' data-titel="' + esc(titelAnzeige(k.titel)) + '"' +
-        ' data-datum="' + esc(fmtRange(k)) + (k.stadt ? ' · ' + esc(k.stadt) : '') + '">Warteliste →</button></div>';
+        ' data-datum="' + esc(fmtRange(k)) + (k.stadt ? ' · ' + esc(k.stadt) : '') + '">Warteliste</button></div>';
     }
     // buchungs_url unverändert übernehmen (enthält den org des Veranstalters!)
     var url = k.buchungs_url || (API + '/buchen?termin=' + encodeURIComponent(k.id || ''));
@@ -293,7 +293,7 @@
     url = withUtm(url);
     return '<a class="termin-row" href="' + esc(url) + '"' +
       ' data-termin-id="' + esc(k.id || '') + '" data-titel="' + esc(label(titelAnzeige(k.titel))) + '">' +
-      inner + '<span class="termin-cta">' + (/[?&]org=bww(&|$)/.test(url) ? 'Zur Buchung bei der BWW UG →' : 'Zur Buchung →') + '</span></a>';
+      inner + '<span class="termin-cta">' + (/[?&]org=bww(&|$)/.test(url) ? 'Zur Buchung bei der BWW UG' : 'Zur Buchung') + '</span></a>';
   }
 
   // Grosse Terminlisten in Scheiben rendern: erste Zeilen sofort (LCP/Interaktion), Rest in
@@ -456,7 +456,7 @@
       });
       var tok = rows.__tok = (rows.__tok || 0) + 1;
       if (f.length) fillRows(rows, f, tok);
-      else rows.innerHTML = '<p class="termine-empty">Für diese Auswahl ist gerade nichts frei. <a href="/inhouse-kurse/">Wunschtermin anfragen →</a></p>';
+      else rows.innerHTML = '<p class="termine-empty">Für diese Auswahl ist gerade nichts frei. <a href="/inhouse-kurse/">Wunschtermin anfragen</a></p>';
       if (count) count.textContent = f.length + (f.length === 1 ? ' Termin' : ' Termine');
       legendeBauen(el.querySelector('.tk-legende'), f);
       kalFilter = f; if (ansicht === 'kalender') kalBauen(el.querySelector('.tk'), f);
@@ -505,7 +505,7 @@
         if (!list.length) {
           el.innerHTML = arten.length
             ? '<p class="termine-empty">Für dieses Format ist gerade kein offener Termin ausgeschrieben. ' +
-              'Als Kurs bei euch vor Ort jederzeit möglich — <a href="/inhouse-kurse/">Wunschtermin anfragen →</a></p>'
+              'Als Kurs bei euch vor Ort jederzeit möglich — <a href="/inhouse-kurse/">Wunschtermin anfragen</a></p>'
             : EMPTY;
           return;
         }
