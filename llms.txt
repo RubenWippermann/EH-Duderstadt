@@ -52,6 +52,7 @@ Ausführliche Fassung: https://www.erstehilfe-duderstadt.de/llms-full.txt
 
 ## Wichtige Seiten
 - [Offene Termine buchen](https://www.erstehilfe-duderstadt.de/offene-kurse-worbis/)
+- [Termin wählen und Platz anfragen](https://www.erstehilfe-duderstadt.de/termine/)
 - [Kurs vor Ort anfragen](https://www.erstehilfe-duderstadt.de/inhouse-kurse/)
 - [Dozent:in werden](https://www.erstehilfe-duderstadt.de/dozent-werden/)
 - [Herzstillstand in Duderstadt: Prüfen, 112, drücken, AED](https://www.erstehilfe-duderstadt.de/ratgeber/wiederbelebung-aed-erste-hilfe/)
