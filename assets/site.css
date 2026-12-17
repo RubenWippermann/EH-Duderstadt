@@ -181,3 +181,10 @@ ol.schritte>li>b{background:var(--cta-a)}
 .eyebrow::before{content:none}
 .eyebrow{font-weight:620}
 :root .brand-txt small,:root .live-dot,:root .site-footer h3,:root th{text-transform:none;letter-spacing:0}
+:root .crumbs{min-height:44px;display:flex;flex-wrap:wrap;align-items:center;justify-content:center}
+:root .crumbs a{display:inline-flex;align-items:center;justify-content:flex-start;min-height:44px;min-width:44px;line-height:1}
+@media(max-width:760px){:root .crumbs{justify-content:flex-start}}
+:root .page-hero+.section:has(.legal){padding-top:48px}
+:root .legal{margin-inline:auto}
+:root .legal .note,:root .legal .legal-meta{width:100%;max-width:none;box-sizing:border-box;margin-inline:0}
+:root .legal p,:root .legal li{max-width:none}
