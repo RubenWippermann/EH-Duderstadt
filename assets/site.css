@@ -188,3 +188,7 @@ ol.schritte>li>b{background:var(--cta-a)}
 :root .legal{margin-inline:auto}
 :root .legal .note,:root .legal .legal-meta{width:100%;max-width:none;box-sizing:border-box;margin-inline:0}
 :root .legal p,:root .legal li{max-width:none}
+/* 17.12. Videos ohne Knopf: unsichtbar bis „playing“ (assets/film.js), native Startknöpfe aus, reduzierte Bewegung = Standbild */
+video[data-film]{opacity:0;transition:opacity .3s}video[data-film].laeuft{opacity:1}
+video[data-film]::-webkit-media-controls,video[data-film]::-webkit-media-controls-panel,video[data-film]::-webkit-media-controls-start-playback-button,video[data-film]::-webkit-media-controls-overlay-play-button{display:none!important;-webkit-appearance:none}
+@media (prefers-reduced-motion:reduce){video[data-film]{display:none}}
