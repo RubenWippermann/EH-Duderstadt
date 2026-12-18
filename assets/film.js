@@ -5,5 +5,5 @@
 if(!window.IntersectionObserver||(m&&m("(prefers-reduced-motion: reduce)").matches)||(c&&(c.saveData||/(^|-)2g$/.test(c.effectiveType||""))))return;
 Array.prototype.forEach.call(document.querySelectorAll("video[data-film]"),function(v){
 v.addEventListener("playing",function(){v.classList.add("laeuft")});
-function play(){v.muted=true;if(!v.getAttribute("src"))v.src=v.getAttribute("data-src");var p=v.play();if(p&&p.catch)p.catch(function(){})}
+function play(){v.muted=true;if(!v.getAttribute("src")){var w=v.getAttribute("data-src-webm");v.src=(w&&v.canPlayType('video/webm; codecs="vp9"'))?w:v.getAttribute("data-src")}var p=v.play();if(p&&p.catch)p.catch(function(){})}
 new IntersectionObserver(function(e){if(e[0].isIntersecting)play();else v.pause()},{threshold:.25}).observe(v.parentElement);});})();
