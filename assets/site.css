@@ -192,3 +192,10 @@ ol.schritte>li>b{background:var(--cta-a)}
 video[data-film]{opacity:0;transition:opacity .3s}video[data-film].laeuft{opacity:1}
 video[data-film]::-webkit-media-controls,video[data-film]::-webkit-media-controls-panel,video[data-film]::-webkit-media-controls-start-playback-button,video[data-film]::-webkit-media-controls-overlay-play-button{display:none!important;-webkit-appearance:none}
 @media (prefers-reduced-motion:reduce){video[data-film]{display:none}}
+/* T-1703 Layout 20.12. (Bericht eho-dud): Kursart-Farben im Dunkelmodus >= 4,5:1 (nur Tokens), Tippflaechen >= 44 px, Platz fuer die Leiste */
+:root[data-theme=dark]{--kc-eha:var(--brand-lo);--kc-lbeh:var(--brand-lo);--kc-ehb:var(--brand);--kc-lbehf:var(--brand);--kc-ehf:var(--brand-hi);--kc-lkf:var(--brand-hi);--kc-lk1:var(--brand-hi)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--kc-eha:var(--brand-lo);--kc-lbeh:var(--brand-lo);--kc-ehb:var(--brand);--kc-lbehf:var(--brand);--kc-ehf:var(--brand-hi);--kc-lkf:var(--brand-hi);--kc-lk1:var(--brand-hi)}}
+#vergleich td>a{display:inline-flex;align-items:center;min-height:44px}
+.tf-bg input[type=checkbox],label.consent input[type=checkbox]{width:24px;height:24px;flex:0 0 24px;margin:0 8px 0 0}
+label.consent{display:flex;align-items:flex-start;min-height:44px;padding:10px 0;box-sizing:border-box}
+@media(max-width:760px){body{padding-bottom:calc(78px + env(safe-area-inset-bottom))}}
