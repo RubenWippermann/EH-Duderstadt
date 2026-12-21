@@ -189,7 +189,7 @@
     '<a href="https://www.multiplikatorenstelle.de/agb/" rel="noopener">AGB</a> und die ' +
     '<a href="https://www.multiplikatorenstelle.de/widerruf/" rel="noopener">Widerrufsbelehrung</a> des Veranstalters. ' +
     'Preis je Termin laut Zeile. Diese Website vermittelt den Kurs im Namen des Veranstalters. ' +
-    'Kontakt für Fragen zu diesen Kursen: Telefon <a href="tel:+4955277487518">05527 7487518</a>, E-Mail <a href="mailto:info@multiplikatorenstelle.de">info@multiplikatorenstelle.de</a>.</p>';
+    'Kontakt für Fragen zu diesen Kursen: Telefon <a href="tel:+4955277488495">05527 7488495</a>, E-Mail <a href="mailto:info@multiplikatorenstelle.de">info@multiplikatorenstelle.de</a>.</p>';
 
   // Dauer je Kursart (Quelle: data.py KURSE[].ue, wie die Kursseiten); unbekannte Kursart -> keine Zeile
   var DAUER = { EHA: '9 Unterrichtseinheiten · 1 Tag', EHF: '9 Unterrichtseinheiten · 1 Tag', EHB: '9 Unterrichtseinheiten · 1 Tag',
