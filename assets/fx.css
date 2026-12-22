@@ -13,14 +13,14 @@
   @keyframes fx-page-in { from { opacity: 0; transform: translateY(14px); } }
 
   /* ---------- Lese-Fortschritt: Glut-Verlauf ---------- */
-  .fx-progress {position: fixed;top: 0;left: 0;right: 0;height: 3px;z-index: 120;pointer-events: none;background: var(--cta-a);transform-origin: 0 50%;transform: scaleX(0);box-shadow: 0 0 12px rgba(234,88,12,.6);box-shadow:0 0 12px oklch(64.61% 0.1943 41.12 / 0.6)}
+  .fx-progress {position: fixed;top: 0;left: 0;right: 0;height: 3px;z-index: 120;pointer-events: none;background: var(--cta-a);transform-origin: 0 50%;transform: scaleX(0);box-shadow: 0 0 12px rgba(217,19,111,.6);box-shadow:0 0 12px oklch(57.67% 0.2256 1.96 / 0.6)}
 
   /* ---------- Hero: Sonnenaufgang, Fachwerk, Lichtkegel, Wort-Auftritt ---------- */
   .fx-hero {position: relative}
   .fx-hero > .wrap {position: relative;z-index: 1}
   .page-hero .fx-fachwerk {display: none}
   .fx-sun {position: absolute;inset: 0;pointer-events: none;z-index: 0;overflow: hidden}
-  .fx-fachwerk {position: absolute;right: -2%;top: 6%;width: min(46%, 560px);height: auto;color: #EA580C;color:oklch(64.61% 0.1943 41.12);opacity: .22;animation: fx-draw 400ms ease-out}
+  .fx-fachwerk {position: absolute;right: -2%;top: 6%;width: min(46%, 560px);height: auto;color: #D9136F;color:oklch(57.67% 0.2256 1.96);opacity: .22;animation: fx-draw 400ms ease-out}
   .fx-fachwerk path {fill: none;stroke: currentColor;stroke-width: 3;stroke-linecap: square}
   @keyframes fx-draw { from { opacity: 0; } }
   @media (max-width: 760px) { .fx-fachwerk {width: 70%;top: 2%;opacity: .14}}
@@ -54,9 +54,9 @@
   /* Glut-Glanz beim Hover (nur Maus) */
   @media (hover: hover) and (pointer: fine) {
     a.termin-row {position: relative}
-    a.termin-row::before {content: "";position: absolute;inset: 0;border-radius: inherit;pointer-events: none;opacity: 0;transition: opacity 260ms ease;background: radial-gradient(260px circle at var(--gx, 20%) 50%, rgba(251,146,60,.20), rgba(251,146,60,0) 70%)}@supports (background:linear-gradient(in oklch,red,blue)){a.termin-row::before{background:radial-gradient(260px circle at var(--gx, 20%) 50% in oklch, oklch(75.76% 0.159 55.93 / 0.2), oklch(75.76% 0.159 55.93 / 0) 70%)}}
+    a.termin-row::before {content: "";position: absolute;inset: 0;border-radius: inherit;pointer-events: none;opacity: 0;transition: opacity 260ms ease;background: radial-gradient(260px circle at var(--gx, 20%) 50%, rgba(252,90,166,.20), rgba(252,90,166,0) 70%)}@supports (background:linear-gradient(in oklch,red,blue)){a.termin-row::before{background:radial-gradient(260px circle at var(--gx, 20%) 50% in oklch, oklch(70.24% 0.2084 354.84 / 0.2), oklch(70.24% 0.2084 354.84 / 0) 70%)}}
     a.termin-row:hover::before {opacity: 1}
-    a.termin-row:hover {box-shadow: 0 16px 34px -16px rgba(234,88,12,.5);box-shadow:0 16px 34px -16px oklch(64.61% 0.1943 41.12 / 0.5)}}
+    a.termin-row:hover {box-shadow: 0 16px 34px -16px rgba(217,19,111,.5);box-shadow:0 16px 34px -16px oklch(57.67% 0.2256 1.96 / 0.5)}}
 
   /* ---------- Überschriften: Glut-Linie zeichnet sich (absolut, kein Layout-Sprung) ---------- */
   .section-head h2 {position: relative}
@@ -69,7 +69,7 @@
   .js .rv.in.fx-tilt {transition-delay: 0ms !important}
   .fx-tilt.fx-tilt-on {transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateY(-6px) scale(1.012) !important;transition: transform 90ms ease-out !important}
   /* Schatten und Rahmen-Hervorhebung liegen auf ::after und blenden nur per opacity ein (statt box-shadow/border-color zu animieren) */
-  .fx-tilt::after {content: "";position: absolute;inset: -1px;border-radius: inherit;pointer-events: none;z-index: 2;border: 1px solid var(--o-300, #FDBA74);box-shadow: 0 28px 56px -20px rgba(234,88,12,.5);box-shadow:0 28px 56px -20px oklch(64.61% 0.1943 41.12 / 0.5);opacity: 0;transition: opacity 250ms ease}@supports (color:oklch(0% 0 0)){.fx-tilt::after{border:1px solid var(--o-300, oklch(83.66% 0.1165 66.29))}}
+  .fx-tilt::after {content: "";position: absolute;inset: -1px;border-radius: inherit;pointer-events: none;z-index: 2;border: 1px solid var(--o-300, #FF94C6);box-shadow: 0 28px 56px -20px rgba(217,19,111,.5);box-shadow:0 28px 56px -20px oklch(57.67% 0.2256 1.96 / 0.5);opacity: 0;transition: opacity 250ms ease}@supports (color:oklch(0% 0 0)){.fx-tilt::after{border:1px solid var(--o-300, oklch(79.31% 0.1403 351.33))}}
   .fx-tilt-on::after {opacity: 1}
   .fx-glare {position: absolute;inset: 0;border-radius: inherit;pointer-events: none;opacity: 0;transition: opacity 250ms ease;z-index: 3;background: radial-gradient(320px circle at var(--gx, 50%) var(--gy, 0%), rgba(255,160,70,.26), rgba(255,160,70,0) 62%)}@supports (background:linear-gradient(in oklch,red,blue)){.fx-glare{background:radial-gradient(320px circle at var(--gx, 50%) var(--gy, 0%) in oklch, oklch(78.7% 0.1522 60.63 / 0.26), oklch(78.7% 0.1522 60.63 / 0) 62%)}}
   .fx-tilt-on > .fx-glare {opacity: 1}

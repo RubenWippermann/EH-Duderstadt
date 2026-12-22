@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
 <defs>
 <linearGradient id="bg" x1="0" y1="0" x2="1200" y2="630" gradientUnits="userSpaceOnUse">
-<stop offset="0" stop-color="#F97316"/><stop offset=".55" stop-color="#EA580C"/><stop offset="1" stop-color="#7C2D12"/>
+<stop offset="0" stop-color="#F91A82"/><stop offset=".55" stop-color="#D9136F"/><stop offset="1" stop-color="#6E0A3C"/>
 </linearGradient>
 </defs>
 <rect width="1200" height="630" fill="url(#bg)"/>
@@ -11,6 +11,6 @@
 <path d="M32.7 56h31.5l5.4-11.7 5.8 23.3 4-11.7H79.3" fill="none" stroke="#fff" stroke-width="15.2" stroke-linecap="round" stroke-linejoin="round"/>
 </g>
 <text x="96" y="352" font-family="Helvetica,Arial,sans-serif" font-size="76" font-weight="700" fill="#fff">Erste Hilfe Duderstadt</text>
-<text x="96" y="424" font-family="Helvetica,Arial,sans-serif" font-size="38" fill="#FFE7D2">Erste-Hilfe-Kurse · Worbis · Eichsfeld · Göttingen</text>
-<text x="96" y="512" font-family="Helvetica,Arial,sans-serif" font-size="30" fill="#FFD3AE">Offene Termine online buchen · Kurse direkt im Betrieb</text>
+<text x="96" y="424" font-family="Helvetica,Arial,sans-serif" font-size="38" fill="#FFE0EF">Erste-Hilfe-Kurse · Worbis · Eichsfeld · Göttingen</text>
+<text x="96" y="512" font-family="Helvetica,Arial,sans-serif" font-size="30" fill="#FFC2DF">Offene Termine online buchen · Kurse direkt im Betrieb</text>
 </svg>
