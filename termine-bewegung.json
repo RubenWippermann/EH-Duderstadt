@@ -1,6 +1,6 @@
 {
- "bewegung_zuletzt": "2026-12-16",
- "stand": "2026-12-16",
+ "bewegung_zuletzt": "2026-12-22",
+ "stand": "2026-12-22",
  "hashes": {
   "bf03b542ba590e077f496aa6b403e4ac": "e48cfd621e23",
   "f7eb673a95183d24bb4199371f47f3c9": "dfdae26f4dae",
@@ -8,8 +8,8 @@
   "35540ba02d5ffa1e5f69483cba6da750": "e72b2db8a15b",
   "3ecb1506bb08344c68d1c92dcc166c37": "0608a4bc886d",
   "2f9c26b73849cde96f07cfffa5b730b0": "12c1cdfebe4d",
-  "f9615982065babb96a99e63db289a786": "26065fc82c75",
-  "fd31605aa1dca1e7304ae37cd6b83078": "0150ca09d6c7",
+  "f9615982065babb96a99e63db289a786": "30d2142c5a8d",
+  "fd31605aa1dca1e7304ae37cd6b83078": "ddbadff922f5",
   "634abced9cee25f9147405f698d12d17": "05edb133e3b9",
   "bd6506fb9ad94fd68dbe2357b32cc610": "31cb519be2e2",
   "9c4e80ca22ff7784574c281d10834bb1": "7c05257f8518",
@@ -77,8 +77,6 @@
   "b3dae3938a1b7d99cc7f8c6222fbeae0": "2aa2077495de",
   "05d5a8ec9f1dbf59c623b963bdd4d4ed": "f87134ef6f49",
   "b6f073a6077ac7267c9ae1f3fa53ae66": "80f8fbfb4f18",
-  "b61ffe7d3bf26f2d301374009105e78c": "0e7ef5bb7da0",
-  "bww2h-ehb-20261219": "070f7b5820fc",
-  "bww2h-nft-20261220": "823e962e380c"
+  "b61ffe7d3bf26f2d301374009105e78c": "0e7ef5bb7da0"
  }
 }
