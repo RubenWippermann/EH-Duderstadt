@@ -8,12 +8,15 @@ const html = readFileSync(join(R, 'index.html'), 'utf8');
 const hero = html.slice(html.indexOf('<section class="hero hero2">'), html.indexOf('</section>', html.indexOf('<section class="hero hero2">')));
 const copy = hero.slice(hero.indexOf('hero2-copy'), hero.indexOf('hero2-media'));
 
-test('Hero zeigt Video (muted loop playsinline, Poster, Datei vorhanden, Skript eingebunden)', () => {
+test('Hero zeigt Video (autoplay muted loop playsinline, Bild darunter statt Poster, Datei vorhanden, Skript eingebunden)', () => {
   const v = hero.match(/<video class="hero-video"[^>]*>/);
   assert.ok(v, 'kein Hero-Video');
-  for (const a of ['muted', 'loop', 'playsinline', 'poster="/media/dud-01-hero.webp"', 'data-src="/media/hero-loop-dud.mp4"']) assert.ok(v[0].includes(a), a);
+  for (const a of ['autoplay', 'muted', 'loop', 'playsinline', 'data-src="/media/hero-loop-dud.mp4"']) assert.ok(v[0].includes(a), a);
+  // 17.12.: kein Poster und kein Startknopf; das Bild steht unter dem Video, film.js blendet das Video erst beim Abspielen ein
+  assert.ok(!v[0].includes('poster=') && !/\scontrols/.test(v[0]), 'Poster oder Bedienknöpfe am Hero-Video');
+  assert.match(hero, /<img src="\/media\/dud-01-hero\.webp"[^>]*><\/picture><video class="hero-video"/);
   assert.ok(existsSync(join(R, 'media', 'hero-loop-dud.mp4')));
-  assert.match(html, /<script src="\/assets\/hero-video\.js\?v=[0-9a-f]{8}" defer><\/script>/);
+  assert.match(html, /<script src="\/assets\/film\.js\?v=[0-9a-f]{8}" defer><\/script>/);
 });
 test('Hero-Text ohne Rechtsangaben; Angaben vollständig im kleinen Abschnitt darunter', () => {
   assert.ok(!/Veranstalter|Vertragspartner|Betreiber dieser Website/.test(copy), 'Rechtsangaben noch im Hero-Text');
@@ -28,5 +31,5 @@ test('Hero-Text ohne Rechtsangaben; Angaben vollständig im kleinen Abschnitt da
 });
 test('Hero duzt Kunden (euer Team / zu euch)', () => {
   assert.ok(!/Ihr Team|zu Ihnen/.test(copy), 'Hero siezt nicht');
-  assert.ok(copy.includes('Kurse für euer Team: wir kommen zu euch') && copy.includes('Kurs für euer Team anfragen →'));
+  assert.ok(copy.includes('Kurse für euer Team: wir kommen zu euch') && copy.includes('Kurs für euer Team anfragen</a>'));
 });
