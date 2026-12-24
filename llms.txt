@@ -2,7 +2,7 @@
 
 > Regionaler Auftritt von Personal Paramedic e.K. für Erste-Hilfe-Kurse in Duderstadt, Worbis, im Eichsfeld, Südharz und Raum Göttingen. Offene Kurse zum Einzelbuchen und Kurse direkt beim Kunden vor Ort.
 
-Stand: 22.12.2026 (wird bei jedem Bau der Website aktualisiert). Kursseite Erste-Hilfe-Ausbildung (Führerschein, Betrieb): https://www.erstehilfe-duderstadt.de/kurse/erste-hilfe-ausbildung/
+Stand: 24.12.2026 (wird bei jedem Bau der Website aktualisiert). Kursseite Erste-Hilfe-Ausbildung (Führerschein, Betrieb): https://www.erstehilfe-duderstadt.de/kurse/erste-hilfe-ausbildung/
 
 Ausführliche Fassung: https://www.erstehilfe-duderstadt.de/llms-full.txt
 
@@ -63,7 +63,7 @@ Ausführliche Fassung: https://www.erstehilfe-duderstadt.de/llms-full.txt
 - [Ratgeber: Erste Hilfe im Betrieb — Arbeitgeberpflichten](https://www.erstehilfe-duderstadt.de/ratgeber/arbeitgeber-pflichten/) — Ersthelfer-Quote, Ausbildungspflicht, Fortbildungsfristen, Kosten und Material (DGUV Vorschrift 1)
 - [Ratgeber: Brandschutzhelfer: Pflicht, Zahl und Ausbildung](https://www.erstehilfe-duderstadt.de/ratgeber/brandschutzhelfer-benennen/) — § 10 ArbSchG, in der Regel 5 % (ASR A2.2), Ausbildungsinhalt, Auffrischung in der Praxis alle 2 bis 5 Jahre
 - [Ratgeber: Betriebssanitäter: Wann Pflicht, welche Ausbildung](https://www.erstehilfe-duderstadt.de/ratgeber/betriebssanitaeter/) — § 27 Abs. 1 DGUV Vorschrift 1 (1.500 / mehr als 250, aber nicht mehr als 1.500 / Baustelle 100), Unterschied zum Ersthelfer, Grundausbildung 63 UE, Aufbaulehrgang 32 UE
-- [Ratgeber: Ersthelfer, Brandschutzhelfer, Betriebssanitäter: die Unterschiede](https://www.erstehilfe-duderstadt.de/ratgeber/ersthelfer-brandschutzhelfer-sanitaeter/) — Vergleichstabelle: Rechtsgrundlage, Ausbildung, Fristen und Kurs je Rolle
+- [Ratgeber: Ersthelfer und Brandschutzhelfer: Unterschied, Anzahl, Ausbildung](https://www.erstehilfe-duderstadt.de/ratgeber/ersthelfer-brandschutzhelfer-sanitaeter/) — Ersthelfer und Brandschutzhelfer im Vergleich: Aufgaben, Rechtsgrundlage, Anzahl mit Rechenbeispielen, Ausbildung, Fristen, Kosten; dazu Betriebssanitäter
 - [Ratgeber: Verbandbuch und Meldeblock: Erste-Hilfe-Leistungen dokumentieren](https://www.erstehilfe-duderstadt.de/ratgeber/erste-hilfe-dokumentation/) — § 24 DGUV Vorschrift 1, Inhalt des Eintrags, Aufbewahrung fünf Jahre, Vertraulichkeit
 - [Ratgeber: Erste-Hilfe-Material und Verbandkasten im Betrieb](https://www.erstehilfe-duderstadt.de/ratgeber/erste-hilfe-material-verbandkasten/) — § 25 DGUV Vorschrift 1, ASR A4.3, Verbandkasten DIN 13157/13169, Kennzeichnung, Kontrolle
 - [Ratgeber: Wer zahlt den Erste-Hilfe-Kurs? Kosten und Übernahme](https://www.erstehilfe-duderstadt.de/ratgeber/kosten-erste-hilfe-kurs/) — § 23 SGB VII (Lehrgangsgebühren), Träger klären, Ablauf der Abrechnung, Selbstzahler
