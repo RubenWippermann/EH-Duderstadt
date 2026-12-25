@@ -1,35 +1,39 @@
-// T-1647 (Ruben 16.12.): Startseiten-Hero mit Video statt Fließtext, Rechtsangaben klein (<= 13 px) unter dem Hero. Lauf: node --test tests/
+// Startseite seit 25.12.2026 (vorher T-1647, Hero-Video): Stadtansicht mit Binde im ersten Bildschirm, Film weiter unten, Rechtsangaben
+// nicht im Hero, sondern bei den Terminen. Lauf: node --test tests/
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
 const R = new URL('..', import.meta.url).pathname;
 const html = readFileSync(join(R, 'index.html'), 'utf8');
-const hero = html.slice(html.indexOf('<section class="hero hero2">'), html.indexOf('</section>', html.indexOf('<section class="hero hero2">')));
-const copy = hero.slice(hero.indexOf('hero2-copy'), hero.indexOf('hero2-media'));
+const hero = html.slice(html.indexOf('<section class="hero">'), html.indexOf('</section>', html.indexOf('<section class="hero">')));
 
-test('Hero zeigt Video (autoplay muted loop playsinline, Bild darunter statt Poster, Datei vorhanden, Skript eingebunden)', () => {
-  const v = hero.match(/<video class="hero-video"[^>]*>/);
-  assert.ok(v, 'kein Hero-Video');
-  for (const a of ['autoplay', 'muted', 'loop', 'playsinline', 'data-src="/media/hero-loop-dud.mp4"']) assert.ok(v[0].includes(a), a);
-  // 17.12.: kein Poster und kein Startknopf; das Bild steht unter dem Video, film.js blendet das Video erst beim Abspielen ein
-  assert.ok(!v[0].includes('poster=') && !/\scontrols/.test(v[0]), 'Poster oder Bedienknöpfe am Hero-Video');
-  assert.match(hero, /<img src="\/media\/dud-01-hero\.webp"[^>]*><\/picture><video class="hero-video"/);
-  assert.ok(existsSync(join(R, 'media', 'hero-loop-dud.mp4')));
+test('Hero: Haupt-Suchbegriff in der H1, Zeichnung im HTML, Leute-Bild sofort geladen, alle Dateien vorhanden', () => {
+  assert.match(hero, /<h1>Erste-Hilfe-Kurs für Duderstadt, der wirklich sitzt<\/h1>/);
+  assert.equal((hero.match(/class="gang"/g) || []).length, 8);
+  assert.match(hero, /<img src="\/media\/start\/leute-860\.webp"[^>]*fetchpriority="high" alt="Illustration:/);
+  for (const [, f] of html.matchAll(/["\s](\/(?:media|assets)\/[^"?\s]+)/g)) assert.ok(existsSync(join(R, f)), f + ' fehlt');
+});
+test('Film: autoplay muted loop playsinline, Standbild darunter, kein Knopf, startet über film.js', () => {
+  const v = html.match(/<video[^>]*data-film[^>]*>/g);
+  assert.equal(v.length, 1);
+  for (const a of ['autoplay', 'muted', 'loop', 'playsinline', 'preload="none"', 'data-src-webm="/media/kurs-erste-hilfe-ausbildung-loop.webm"']) assert.ok(v[0].includes(a), a);
+  assert.ok(!v[0].includes('poster=') && !/\scontrols/.test(v[0]));
+  assert.ok(existsSync(join(R, 'media/kurs-erste-hilfe-ausbildung-loop.mov')), 'Fassung mit Transparenz für Safari');
   assert.match(html, /<script src="\/assets\/film\.js\?v=[0-9a-f]{8}" defer><\/script>/);
 });
-test('Hero-Text ohne Rechtsangaben; Angaben vollständig im kleinen Abschnitt darunter', () => {
-  assert.ok(!/Veranstalter|Vertragspartner|Betreiber dieser Website/.test(copy), 'Rechtsangaben noch im Hero-Text');
-  assert.ok(!copy.includes('Erste-Hilfe-Kurs für Duderstadt und das Eichsfeld:'));
-  const d = html.slice(html.indexOf('<section class="hero-details">'));
-  assert.match(d.slice(0, 2000), /Veranstalter und Vertragspartner der offenen Kurse ist die BWW UG \(haftungsbeschränkt\)\. Diese Website wird von Personal Paramedic e\. K\. betrieben/);
-  const css = readFileSync(join(R, 'assets', 'site.css'), 'utf8');
-  const m = [...css.matchAll(/\.hero-details p\{[^}]*font-size:(\d+)px/g)].pop();
-  assert.ok(m && Number(m[1]) <= 13, 'Rechtsangaben nicht <= 13 px');
-  const d2 = [...css.matchAll(/\.hero2-media\{display:(\w+)/g)].pop();
-  assert.equal(d2[1], 'flex', 'Hero-Video mobil ausgeblendet');
+test('Hero ohne Rechtsangaben; Angaben vollständig bei den Terminen', () => {
+  assert.ok(!/Veranstalter|Vertragspartner|Betreiber dieser Website/.test(hero));
+  const d = html.slice(html.indexOf('id="naechste-termine"'), html.indexOf('id="duderstadt"'));
+  assert.match(d, /Veranstalter und Vertragspartner der offenen Kurse ist die BWW UG \(haftungsbeschränkt\)\. Diese Website wird von Personal Paramedic e\. K\. betrieben/);
 });
 test('Hero duzt Kunden (euer Team / zu euch)', () => {
-  assert.ok(!/Ihr Team|zu Ihnen/.test(copy), 'Hero siezt nicht');
-  assert.ok(copy.includes('Kurse für euer Team: wir kommen zu euch') && copy.includes('Kurs für euer Team anfragen</a>'));
+  assert.ok(!/Ihr Team|zu Ihnen/.test(hero));
+  assert.ok(hero.includes('Kurse für euer Team: wir kommen zu euch') && hero.includes('Kurs für euer Team anfragen</a>'));
+});
+test('Startseite trägt eigene Gestaltung: start.css und start.js vor site.js, Schriftlizenz liegt bei', () => {
+  assert.match(html, /\/assets\/start\.css\?v=[0-9a-f]{8}/);
+  assert.ok(!html.includes('/assets/site.css'));
+  assert.ok(html.indexOf('/assets/start.js') > 0 && html.indexOf('/assets/start.js') < html.indexOf('/assets/site.js'));
+  assert.ok(existsSync(join(R, 'assets/fonts/young-serif-OFL.txt')));
 });

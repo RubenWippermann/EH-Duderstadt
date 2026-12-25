@@ -1,0 +1,242 @@
+/* Startseite erstehilfe-duderstadt.de (25.12.2026): „Der Westerturm bekommt einen Verband".
+   Steht für sich, site.css lädt hier nicht. Farben: nur Werte aus site.css. Aufbau: startseite.py im Generator. */
+@font-face{font-family:"Young Serif";src:url(/assets/fonts/young-serif-400.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Young Serif Ersatz";src:local("Georgia Bold"),local("Georgia-Bold");font-weight:400;size-adjust:99.51%;ascent-override:105.11%;descent-override:36.78%;line-gap-override:0%}
+@font-face{font-family:InterVar;src:url(/assets/fonts/inter-var.woff2) format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:"InterVar Fallback";src:local("Arial"),local("Helvetica Neue"),local("Helvetica");size-adjust:107.4%;ascent-override:90.2%;descent-override:22.5%;line-gap-override:0%}
+:root{--bg:#fff;--ink:#15100d;--leise:#625c57;--linie:rgba(28,25,23,.16);--link:#b30f61;--binde:#b30f61;--binde-2:#f91a82;--dunkel:#7d0a44;--rand:#b30f61;
+--titel:"Young Serif","Young Serif Ersatz",Georgia,serif;--ink-2:var(--ink);--muted:var(--leise);--brand-lo:var(--link);--card:var(--bg);--line:var(--linie);--r:6px;--r-lg:6px;color-scheme:light}
+:root[data-theme=dark]{--bg:#15100d;--ink:#f6f2ee;--leise:#d6cec7;--linie:rgba(246,242,238,.2);--link:#ff77aa;--rand:#ff5ca0;color-scheme:dark}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#15100d;--ink:#f6f2ee;--leise:#d6cec7;--linie:rgba(246,242,238,.2);--link:#ff77aa;--rand:#ff5ca0;color-scheme:dark}}
+*,*:before,*:after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:96px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 InterVar,"InterVar Fallback",Arial,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip;font-variant-numeric:lining-nums}
+main *{font-variant-numeric:lining-nums!important}.hero{overflow-x:clip}
+img,video,svg{display:block;max-width:100%;height:auto}
+h1,h2,h3,p,ul,ol,figure,blockquote{margin:0;padding:0}
+ul,ol{list-style:none}
+h1,h2,h3{font-family:var(--titel);font-weight:400}
+h1{font-size:66px;line-height:1.04}
+h2{font-size:36px;line-height:1.16;text-wrap:balance}
+h3{font-size:21px;line-height:1.28}
+a{color:var(--link);text-underline-offset:.18em;text-decoration-thickness:1px}
+a:hover{text-decoration-thickness:2px}
+:focus-visible{outline:3px solid var(--rand);outline-offset:3px;border-radius:2px}
+[hidden]{display:none!important}
+.wrap{width:100%;max-width:1280px;margin-inline:auto;padding-inline:48px}
+.skip{position:absolute;left:-9999px;top:0;z-index:20;padding:12px 18px;background:var(--binde);color:#fff}.skip:focus{left:0}
+.klein{font-size:15px;line-height:1.5;color:var(--leise);max-width:72ch}
+.vorspann{font-size:19px;line-height:1.5}
+section+section{margin-top:112px}
+
+/* Knöpfe */
+.knoepfe{display:flex;flex-wrap:wrap;gap:12px}
+.kn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:10px 22px;border:2px solid var(--binde);border-radius:6px;background:var(--binde);color:#fff;font-weight:650;line-height:1.25;text-align:center;text-decoration:none}
+.kn:hover{background:var(--dunkel);border-color:var(--dunkel)}
+.kn2{background:var(--bg);border-color:var(--rand);color:var(--link)}
+.kn2:hover{background:var(--binde);border-color:var(--binde);color:#fff}
+
+/* Kopf */
+.site-header{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:1px solid transparent}
+.site-header.is-stuck{border-color:var(--linie)}
+.nav{display:flex;align-items:center;height:80px;max-width:1280px;margin-inline:auto;padding-inline:48px}
+.brand{display:flex;align-items:center;gap:12px;min-height:44px;color:var(--ink);text-decoration:none;line-height:1.15}
+.brand img{width:88px;height:auto}
+.brand b{display:block;font:400 19px/1.15 var(--titel)}.brand small{display:block;margin-top:2px;font-size:14px;color:var(--leise)}
+.nav-links{display:flex;margin-left:auto}
+.nav-links .nur-klein{display:none}
+.nav-links a{display:flex;align-items:center;min-height:44px;padding:0 10px;color:var(--ink);font-size:16px;font-weight:560;text-decoration:none;white-space:nowrap}
+.nav-links a:hover{text-decoration:underline}
+.kopf-tel{display:flex;align-items:center;min-height:44px;margin-left:10px;font-weight:700;text-decoration:none;white-space:nowrap;font-variant-numeric:lining-nums tabular-nums}
+.menu-toggle{display:none;min-height:44px;margin-left:auto;padding:0 14px;border:2px solid var(--rand);border-radius:6px;background:none;color:var(--link);font:700 16px/1 InterVar,"InterVar Fallback",Arial,sans-serif}
+
+/* Stadtansicht: Turm und Häuser als Federzeichnung, die Binde als einzige Farbfläche */
+.hero-raster{position:relative;min-height:600px}
+.hero-text{position:relative;z-index:2;max-width:590px;padding-top:34px}
+.hero .vorspann{max-width:24em;margin:22px 0 26px}
+.hero .knoepfe{max-width:440px}
+.buehne{position:absolute;right:-26px;bottom:-24px;width:800px;aspect-ratio:860/600}
+.buehne>*{position:absolute;inset:0;width:100%;height:100%;max-width:none;overflow:visible}
+.w{fill:var(--bg)}.t{fill:var(--ink)}
+.s,.h,.r,.d,.g,.f,.k,.boden,.bahn path{fill:none}
+.boden{stroke:var(--ink);stroke-width:2.5}.s{stroke:var(--ink);stroke-width:4}.h{stroke:var(--ink);stroke-width:5}.d{stroke:var(--ink);stroke-width:1.6}
+.r{stroke:var(--ink);stroke-width:11;stroke-linejoin:miter}.g{stroke:var(--bg);stroke-width:1.6}
+.b{fill:var(--binde)}.k{stroke:var(--dunkel);stroke-width:1.6}.f{stroke:#fff;stroke-opacity:.7;stroke-width:1.7}
+.l{fill:var(--binde-2);fill-opacity:.42}
+.b1{stroke:var(--binde);stroke-width:28}.b2{stroke:#fff;stroke-opacity:.6;stroke-width:23.5}.b3{stroke:var(--binde);stroke-width:20.5}.kehr :is(.b1,.b3){stroke:var(--binde-2)}
+@keyframes wickeln{from{clip-path:inset(-5% 102% -5% -2%)}to{clip-path:inset(-5% -2% -5% -2%)}}
+@keyframes abrollen{from{clip-path:inset(-5% -2% -5% 102%)}to{clip-path:inset(-5% -2% -5% -2%)}}
+@keyframes da{from{opacity:0}}
+@media(prefers-reduced-motion:no-preference){
+.gang{animation:wickeln .3s cubic-bezier(.3,.1,.2,1) backwards;animation-delay:calc((7 - var(--i))*70ms)}
+.l{animation:da .2s .62s backwards}
+.lauf{animation:abrollen .5s cubic-bezier(.3,.1,.2,1) .6s backwards}}
+
+/* Termine */
+.zeile-kopf{display:flex;justify-content:space-between;align-items:baseline;gap:24px}
+.zahl{color:var(--leise)}.zahl b{display:inline-block;min-width:1.3em;text-align:right;color:var(--ink);font-variant-numeric:lining-nums tabular-nums}
+html:not(.js) .zahl{display:none}
+.termine{display:flex;flex-direction:column;margin-top:20px;min-height:400px}
+.termine-rows{order:-1;border-top:3px solid var(--ink)}
+.termin-row{display:grid;grid-template-columns:304px minmax(0,1fr) 136px auto;align-items:center;column-gap:24px;padding:16px 0;border-bottom:1px solid var(--linie);color:var(--ink);text-decoration:none}
+.termin-streifen,.termin-art{display:none!important}
+.termin-row b{display:block}.termin-row small{font-size:15px;line-height:1.4;color:var(--leise)}
+.termin-date b,.termin-meta b{font:400 26px/1.15 var(--titel);white-space:nowrap}
+.termin-date small{display:block;margin-top:2px}
+.termin-info b{font:400 21px/1.25 var(--titel)}
+.termin-info small{display:inline}.termin-info small+small:before{content:", "}
+.termin-info .termin-veranst{display:block}.termin-info .termin-veranst:before{content:none!important}
+.termin-meta small{display:block;margin-top:2px}
+.termin-cta{display:inline-flex;align-items:center;justify-content:center;min-height:44px;max-width:176px;padding:8px 16px;border:2px solid var(--rand);border-radius:6px;background:none;color:var(--link);font:650 16px/1.2 InterVar,"InterVar Fallback",Arial,sans-serif;text-align:center}
+.termin-row:hover .termin-cta{background:var(--binde);border-color:var(--binde);color:#fff}
+.termine-veranst{margin-top:16px;font-size:15px;line-height:1.5;color:var(--leise)}
+.termine-empty{padding:20px 0}
+.termin-fuss{display:grid;grid-template-columns:auto minmax(0,1fr);gap:32px 56px;margin-top:28px}
+.alle{display:flex;flex-direction:column;align-items:flex-start;gap:8px}.alle a:not(.kn){display:inline-flex;align-items:center;min-height:44px}
+.termin-fuss .klein>*+*{margin-top:8px}[data-stand]{min-height:1.5em}
+.schritte-titel{margin-top:64px;font-size:26px}
+.schritte{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px 40px;margin-top:20px;counter-reset:s}
+.schritte.vier{grid-template-columns:repeat(4,minmax(0,1fr));column-gap:32px}
+.schritte li{counter-increment:s;padding-top:14px;border-top:3px solid var(--rand)}
+.schritte b{display:block;margin-bottom:4px;font:400 21px/1.28 var(--titel)}
+.schritte b:before{content:counter(s) ". "}
+
+/* Zwei Wege: 15 km oder 0 km */
+.wohin-raster{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1.2fr);gap:40px;margin-top:36px}
+.riese{font:400 104px/1 var(--titel);color:var(--link);white-space:nowrap;margin-left:-.04em}
+.weg-karte h3{margin:18px 0 8px}.weg-karte a{display:block;padding:11px 0}
+.film{position:relative;align-self:start;aspect-ratio:1112/834;margin-top:-28px}
+.film img,.film video{position:absolute;inset:0;width:100%;height:100%}
+.film video{opacity:0}.film video.laeuft{opacity:1}
+.film:has(.laeuft) img{opacity:0}
+@media(prefers-reduced-motion:reduce){.film video{display:none}}
+.wen{margin-top:32px;padding-top:20px;border-top:1px solid var(--linie)}.wen a{display:inline-block;padding:10px 0}
+
+/* Kurse im Fachwerkhaus: jedes Gefach ein Kurs */
+.kurse .wrap{--balken:10px}
+.giebel{position:relative;aspect-ratio:1184/290}
+.giebel svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;fill:none;stroke:var(--ink);stroke-width:10}
+.giebel .sparren{stroke-width:20}
+.giebel-text{position:absolute;left:25%;right:25%;bottom:0;height:70%;display:flex;flex-direction:column;justify-content:center;text-align:center}
+.giebel-text h2{margin-bottom:10px}
+.haus{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:var(--balken);padding:var(--balken);background:var(--ink)}
+.gefach{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto;align-content:start;grid-column:span 4;min-height:500px;padding:22px 22px 0;background:var(--bg)}
+.g-ausbildung{grid-column:span 7}.g-fortbildung{grid-column:span 5}
+.g-ausbildung,.g-fortbildung{min-height:400px;padding-bottom:62px}
+.gefach h3{font-size:24px;line-height:1.2}.gefach h3 a{color:var(--ink);text-decoration-color:var(--rand)}.gefach h3 a:after{content:"";position:absolute;inset:0;z-index:1}
+.gefach-text{grid-column:1/-1}.gefach-text p{margin-top:6px}.gefach .ue{font-size:15px;color:var(--leise)}
+.gefach-preis{margin-top:14px}
+.preis{font:400 48px/1 var(--titel);color:var(--link)}
+.wann{margin-top:8px;max-width:8.9em;line-height:1.4;font-size:15px;font-weight:650}
+.gefach img{justify-self:end;align-self:end}
+/* oben: Zeichnung steht auf der Schwelle, darunter die Brüstung mit Andreaskreuzen */
+.g-ausbildung img,.g-fortbildung img{position:absolute;right:26px;bottom:50px;width:auto}
+.g-ausbildung img{height:300px}.g-fortbildung img{height:204px}
+.g-ausbildung .gefach-text{max-width:300px}
+.g-ausbildung:after,.g-fortbildung:after{content:"";position:absolute;left:0;right:0;bottom:0;height:50px;border-top:var(--balken) solid var(--ink);background:var(--ink);
+--k:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 80 50' preserveAspectRatio='none'%3E%3Cpath d='M0 5h80M0 10L80 50M80 10L0 50M0 0v50M80 0v50' fill='none' stroke='%23000' stroke-width='9'/%3E%3C/svg%3E");
+-webkit-mask:var(--k) 0 0/80px 50px round;mask:var(--k) 0 0/80px 50px round}
+/* unten: die Zeichnung steht auf dem Boden */
+.g-bildung img,.g-baby img,.g-brandschutz img{position:absolute;right:16px;bottom:0;width:auto}
+.g-bildung img{height:226px}.g-baby img,.g-brandschutz img{height:200px;right:12px}
+.haus-fuss{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px 56px;align-items:start;margin-top:24px}
+
+/* Kurs vor Ort */
+.vorort-raster{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:64px;align-items:end}
+.vorort .vorspann{margin:16px 0 20px}
+.liste{margin-bottom:28px;border-bottom:1px solid var(--linie)}.liste li{padding:12px 0;border-top:1px solid var(--linie)}
+figcaption span{display:block}figcaption{margin-top:8px;font-size:15px;color:var(--leise)}
+.vorort figure img{width:100%}
+
+/* Region: ein Gang der Binde = 5 km Fahrweg */
+.region-raster{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:64px}
+.region h2+p{margin:14px 0 12px}
+.fuer-betriebe{margin-top:28px}.fuer-betriebe a{display:flex;align-items:center;min-height:44px}
+.wege{border-bottom:1px solid var(--linie)}
+.wege li{display:grid;grid-template-columns:246px minmax(0,1fr) 164px;align-items:center;gap:16px;border-top:1px solid var(--linie)}
+.wege a{display:flex;align-items:center;min-height:54px;font:400 21px/1.2 var(--titel);color:var(--ink);text-decoration-color:var(--rand)}
+.gaenge{height:22px;width:calc(var(--n,0)*6%);margin-left:3px;transform:skewX(-14deg);background:linear-gradient(90deg,transparent calc(100% - 2px),var(--bg) 0) 0 0/calc(100%/var(--n,1)) 100%,linear-gradient(transparent 2px,#fff9 0 3.5px,transparent 0 calc(100% - 3.5px),#fff9 0 calc(100% - 2px),transparent 0),var(--binde)}
+.km{color:var(--leise);text-align:right;font-size:16px}.km b{color:var(--ink)}
+
+/* Anbieter */
+.anbieter-raster{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:64px;align-items:center}
+.anbieter figure img{width:100%;border-radius:6px}
+.anbieter blockquote{margin-top:18px;font:400 26px/1.25 var(--titel)}
+.anbieter .vorspann{margin:14px 0 20px}
+.gruende{border-bottom:1px solid var(--linie)}.gruende li{padding:6px 0 14px;border-top:1px solid var(--linie)}
+.gruende h3 a{display:flex;align-items:center;min-height:44px}
+
+/* Stimmen */
+.stimmen-raster{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 64px;margin:28px 0 24px}
+.stimme.gross{grid-column:1/-1}
+.stimme.gross blockquote{font:400 48px/1.14 var(--titel);max-width:21em;text-wrap:balance}
+.stimme blockquote:before{content:"„"}.stimme blockquote:after{content:"“"}
+
+/* Fragen und Ratgeber */
+.fragen-raster{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,4fr);gap:64px;margin-top:24px}
+summary{display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:56px;padding:14px 0;border-bottom:1px solid var(--linie);font-weight:650;cursor:pointer;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary:after{content:"";flex:none;width:10px;height:10px;margin-right:4px;border:solid var(--rand);border-width:0 2px 2px 0;transform:translateY(-3px) rotate(45deg)}
+details[open]>summary:after{transform:translateY(3px) rotate(225deg)}
+details>div{padding:14px 0 20px;max-width:66ch}
+.rat p{margin-top:8px}.rat ul{margin-top:12px}.rat li{padding:8px 0 14px;border-top:1px solid var(--linie)}.rat li a{display:flex;align-items:center;min-height:44px;font-weight:650}.rat li p{margin:0;font-size:15px;color:var(--leise)}
+
+/* Fuß */
+.site-footer{margin-top:112px;border-top:3px solid var(--ink);padding:48px 0 32px;font-size:15px}
+.foot-grid{display:grid;grid-template-columns:1.5fr 1.25fr .9fr 1.2fr;gap:40px}
+.foot-brand>p{margin:14px 0;max-width:36ch}
+.foot-col a,.foot-contact>*{display:flex;align-items:center;min-height:44px;line-height:1.35}
+.foot-col a{color:var(--ink);text-decoration-color:var(--rand)}
+.foot-contact svg{flex:none;width:20px;height:20px;margin-right:8px}
+.foot-bewerten{margin-top:24px!important}
+.foot-bottom{margin-top:20px;color:var(--leise)}
+.foot-ki{font-size:15px!important}.foot-legal{max-width:80ch}
+.foot-bottom nav{display:flex;flex-wrap:wrap;gap:0 20px;margin-top:12px}
+.foot-bottom nav a,.foot-bottom nav button{display:inline-flex!important;align-items:center;min-width:44px;min-height:44px;padding:0!important}
+.foot-bottom nav button{text-decoration:underline}
+
+/* Dunkel: feine helle Kontur, damit dunkle Hosen und Haare sich vom Grund abheben */
+:root[data-theme=dark] :is(.brand img,.buehne>img,.film img,.film video,.gefach img,.vorort img){filter:drop-shadow(0 0 .7px #d6cec7) drop-shadow(0 0 .7px #d6cec7)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) :is(.brand img,.buehne>img,.film img,.film video,.gefach img,.vorort img){filter:drop-shadow(0 0 .7px #d6cec7) drop-shadow(0 0 .7px #d6cec7)}}
+
+@media(max-width:1239px){
+.nav-links{display:none;position:absolute;left:0;right:0;top:100%;flex-direction:column;padding:8px 48px 20px;background:var(--bg);border-bottom:3px solid var(--ink)}
+.menu-open .nav-links{display:flex}.nav-links a{min-height:50px;padding:0;font-size:19px;border-top:1px solid var(--linie)}.nav-links a:first-child{border:0}
+.kopf-tel{order:1;margin-left:auto}.menu-toggle{display:block;order:2;margin-left:16px}
+h1{font-size:clamp(46px,5.2vw,64px)}.hero-text{max-width:46vw}.buehne{width:64vw}.hero .vorspann{max-width:32vw}.hero .knoepfe{max-width:30vw}.hero-raster{min-height:max(520px,47vw)}
+.giebel-text h2{font-size:2.55vw}.gefach h3{font-size:20px}.termin-row{grid-template-columns:190px minmax(0,1fr) 136px auto}.termin-date b{white-space:normal}.riese{font-size:7.6vw}
+.gefach{min-height:520px}.g-ausbildung img{height:26vw}.g-fortbildung img{height:17vw}.g-bildung img{height:19vw}.g-baby img,.g-brandschutz img{height:auto;width:26vw}
+.wege li{grid-template-columns:190px minmax(0,1fr) 160px}}
+@media(max-width:899px){
+.wrap,.nav{padding-inline:20px}.nav{height:64px}.nav-links{padding:4px 20px 16px}
+.brand{gap:9px}.brand img{width:54px}.brand b{font-size:16px;white-space:nowrap}.brand small{font-size:13px}
+h1{font-size:clamp(30px,10.1vw,42px)}h2{font-size:27px}h3,.termin-info b,.schritte b{font-size:19px}
+.vorspann{font-size:17px}section+section{margin-top:72px}
+.hero-raster{min-height:0}.hero-text{max-width:none;padding-top:8px}.hero .vorspann{max-width:34em;margin:12px 0 16px}.hero .knoepfe{max-width:none;gap:10px}
+.buehne{position:relative;right:auto;bottom:auto;width:calc(100% + 56px);margin:14px -18px -4%}
+.zeile-kopf{flex-wrap:wrap;gap:2px 16px}
+.termine{min-height:760px}
+.termin-row{grid-template-columns:minmax(0,1fr) auto;gap:4px 16px}
+.termin-date b,.termin-meta b{font-size:24px;white-space:nowrap}.termin-meta{text-align:right;grid-area:1/2}
+.termin-info{grid-column:1/-1}.termin-cta{grid-column:1/-1;max-width:none;margin-top:8px}
+.termin-fuss,.wohin-raster,.haus-fuss,.vorort-raster,.region-raster,.anbieter-raster,.stimmen-raster,.fragen-raster{grid-template-columns:minmax(0,1fr);gap:28px}
+.schritte-titel{margin-top:48px;font-size:24px}.schritte,.schritte.vier{grid-template-columns:minmax(0,1fr);gap:20px}
+.riese{font-size:92px}.film{margin-top:0;width:100%;max-width:460px}
+/* Haus: Überschrift über dem First, Gefache als Stockwerke */
+.kurse .wrap{--balken:8px}
+.giebel{aspect-ratio:auto}.giebel svg{position:relative;height:auto;aspect-ratio:1184/290;stroke-width:26}.giebel .sparren{stroke-width:44}
+.giebel-text h2{font-size:27px}.giebel-text{position:static;height:auto;text-align:left;margin-bottom:32px}.giebel{display:flex;flex-direction:column-reverse}
+.gefach{grid-column:1/-1;min-height:0;padding:16px 16px 0}
+.g-ausbildung,.g-fortbildung{padding-bottom:50px}
+.g-ausbildung .gefach-text{max-width:none}.gefach h3{font-size:21px}
+.gefach .gefach-preis{align-self:start;padding-bottom:16px;width:134px}.gefach .preis{font-size:42px}
+.gefach img,.g-ausbildung img,.g-fortbildung img{position:static;width:auto;height:auto;max-width:40vw;max-height:190px;margin-top:12px}
+.giebel{margin-bottom:-1px}
+.region-raster{gap:20px}
+.wege li{grid-template-columns:minmax(0,1fr) auto;gap:0 12px;padding-bottom:12px}.wege a{min-height:46px;font-size:19px}.gaenge{grid-row:2;grid-column:1/-1}.gaenge:not([style]){display:none}
+.anbieter blockquote{font-size:24px}.stimme.gross blockquote{font-size:31px}
+.foot-grid{grid-template-columns:1fr 1fr;gap:28px 20px}.foot-grid>div:first-child,.foot-grid>div:last-child{grid-column:1/-1}
+.site-footer{margin-top:72px;padding:36px 0 32px}}
+@media(max-width:560px){.kopf-tel{display:none}.nav-links .nur-klein{display:flex;color:var(--link);font-weight:700}.menu-toggle{margin-left:auto}.hero .kn{width:100%}}
+@media(max-width:350px){.brand small{display:none}.brand b{font-size:16px;white-space:normal}.brand img{width:52px}.menu-toggle{padding:0 10px}.kn{padding-inline:12px}.riese{font-size:80px}}
+@media print{.gang,.l,.lauf{animation:none}.site-header{display:none}}
