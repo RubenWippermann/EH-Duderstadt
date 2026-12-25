@@ -14,12 +14,13 @@ test('Hero: Haupt-Suchbegriff in der H1, Zeichnung im HTML, Leute-Bild sofort ge
   assert.match(hero, /<img src="\/media\/start\/leute-860\.webp"[^>]*fetchpriority="high" alt="Illustration:/);
   for (const [, f] of html.matchAll(/["\s](\/(?:media|assets)\/[^"?\s]+)/g)) assert.ok(existsSync(join(R, f)), f + ' fehlt');
 });
-test('Film: autoplay muted loop playsinline, Standbild darunter, kein Knopf, startet über film.js', () => {
+test('Film: autoplay muted loop playsinline, Standbild darunter, kein Startknopf, Textlink zum Anhalten, startet über film.js', () => {
   const v = html.match(/<video[^>]*data-film[^>]*>/g);
   assert.equal(v.length, 1);
-  for (const a of ['autoplay', 'muted', 'loop', 'playsinline', 'preload="none"', 'data-src-webm="/media/kurs-erste-hilfe-ausbildung-loop.webm"']) assert.ok(v[0].includes(a), a);
+  for (const a of ['autoplay', 'muted', 'loop', 'playsinline', 'preload="none"', 'data-src-webm="/media/start/ueben-loop.webm"']) assert.ok(v[0].includes(a), a);
   assert.ok(!v[0].includes('poster=') && !/\scontrols/.test(v[0]));
-  assert.ok(existsSync(join(R, 'media/kurs-erste-hilfe-ausbildung-loop.mov')), 'Fassung mit Transparenz für Safari');
+  assert.ok(existsSync(join(R, 'media/start/ueben-loop.mov')), 'Fassung mit Transparenz für Safari');
+  assert.ok(html.includes('<button class="film-pause" type="button" hidden>Film anhalten</button>'));
   assert.match(html, /<script src="\/assets\/film\.js\?v=[0-9a-f]{8}" defer><\/script>/);
 });
 test('Hero ohne Rechtsangaben; Angaben vollständig bei den Terminen', () => {
