@@ -253,4 +253,5 @@ body:has(.sticky-cta){padding-bottom:calc(67px + env(safe-area-inset-bottom))}}
 @media(max-width:359px){.kurs-card{grid-template-columns:76px minmax(0,1fr) auto;column-gap:12px}.kurs-card .k-bild{width:76px;height:57px}}
 /* Der Bildhinweis braucht hier zwei Zeilen */
 @media(max-width:379px){.page-hero.mit-figur{--unter:58px}}
+@media(max-width:560px){html{scroll-padding-bottom:84px}.kopf-text h1.lang{font-size:clamp(25px,7.5vw,32px)}}
 @media print{.site-header,.sticky-cta,.kopf-bild,.kopf-weg,.btn,button,form{display:none!important}.page-hero{border:0}.blatt .antwort{border-color:#000}}
