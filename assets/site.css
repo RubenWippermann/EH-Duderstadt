@@ -62,7 +62,7 @@
   /* ---------- Überschriften: Glut-Linie zeichnet sich (absolut, kein Layout-Sprung) ---------- */
   .section-head h2 {position: relative}
   .section-head h2::after {content: "";position: absolute;left: 0;bottom: -10px;width: 72px;height: 4px;border-radius: var(--r-xs);background: var(--cta-a);transform: scaleX(0);transform-origin: 0 50%;transition: transform 450ms cubic-bezier(.16,1,.3,1);pointer-events: none}
-  .section-head.center h2::after {left: 50%;margin-left: -36px;transform-origin: 50% 50%}
+  .schritte-sec .section-head h2::after,.section-head.center h2::after {left: 50%;margin-left: -36px;transform-origin: 50% 50%}
   .section-head.fx-in h2::after {transform: scaleX(1)}
 
   /* ---------- Karten: 3D-Neigung + Glut-Reflex (nur Maus/Trackpad) ---------- */
@@ -199,3 +199,6 @@ video[data-film]::-webkit-media-controls,video[data-film]::-webkit-media-control
 .tf-bg input[type=checkbox],label.consent input[type=checkbox]{width:24px;height:24px;flex:0 0 24px;margin:0 8px 0 0}
 label.consent{display:flex;align-items:flex-start;min-height:44px;padding:10px 0;box-sizing:border-box}
 @media(max-width:760px){body{padding-bottom:calc(78px + env(safe-area-inset-bottom))}}
+/* T-1934: vier Vorteilskarten in einer Reihe (breit) bzw. 2 x 2, keine allein */
+@media(min-width:1024px){.usp-list:has(>:nth-child(4):last-child){grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(min-width:1180px){.usp-list:has(>:nth-child(4):last-child){grid-template-columns:repeat(4,minmax(0,1fr))}}

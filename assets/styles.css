@@ -20,3 +20,6 @@ ol.schritte>li>b{background:var(--cta-a)}
 :root .legal{margin-inline:auto}
 :root .legal .note,:root .legal .legal-meta{width:100%;max-width:none;box-sizing:border-box;margin-inline:0}
 :root .legal p,:root .legal li{max-width:none}
+/* T-1934: vier Vorteilskarten in einer Reihe (breit) bzw. 2 x 2, keine allein */
+@media(min-width:1024px){.usp-list:has(>:nth-child(4):last-child){grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(min-width:1180px){.usp-list:has(>:nth-child(4):last-child){grid-template-columns:repeat(4,minmax(0,1fr))}}
