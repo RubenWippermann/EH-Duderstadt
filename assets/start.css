@@ -1,8 +1,8 @@
 /* Startseite erstehilfe-duderstadt.de (25.12.2026): „Der Westerturm bekommt einen Verband".
-   Steht für sich, site.css lädt hier nicht. Farben: nur Werte aus site.css. Aufbau: startseite.py im Generator. */
+   Zugleich Grundlage aller Unterseiten (dort ergänzt um seiten.css), site.css lädt nirgends mehr. Farben: nur Werte aus site.css. Aufbau: startseite.py im Generator. */
 @font-face{font-family:"Young Serif";src:url(/assets/fonts/young-serif-400.woff2) format("woff2");font-weight:400;font-display:swap}
 @font-face{font-family:"Young Serif Ersatz";src:local("Georgia Bold"),local("Georgia-Bold");font-weight:400;size-adjust:99.51%;ascent-override:105.11%;descent-override:36.78%;line-gap-override:0%}
-@font-face{font-family:InterVar;src:url(/assets/fonts/inter-var.woff2) format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:InterVar;src:url(/assets/fonts/inter-var.woff2) format("woff2");font-weight:100 900;font-display:optional}
 @font-face{font-family:"InterVar Fallback";src:local("Arial"),local("Helvetica Neue"),local("Helvetica");size-adjust:107.4%;ascent-override:90.2%;descent-override:22.5%;line-gap-override:0%}
 :root{--bg:#fff;--ink:#15100d;--leise:#625c57;--linie:rgba(28,25,23,.16);--link:#b30f61;--binde:#b30f61;--binde-2:#f91a82;--dunkel:#7d0a44;--rand:#b30f61;
 --titel:"Young Serif","Young Serif Ersatz",Georgia,serif;--ink-2:var(--ink);--muted:var(--leise);--brand-lo:var(--link);--card:var(--bg);--line:var(--linie);--r:6px;--r-lg:6px;color-scheme:light}
@@ -23,6 +23,8 @@ a{color:var(--link);text-underline-offset:.18em;text-decoration-thickness:1px}
 a:hover{text-decoration-thickness:2px}
 :focus-visible{outline:3px solid var(--rand);outline-offset:3px;border-radius:2px}
 [hidden]{display:none!important}
+.sr-only{position:absolute;width:1px;height:1px;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.zs{white-space:nowrap}
 .wrap{width:100%;max-width:1280px;margin-inline:auto;padding-inline:48px}
 .skip{position:absolute;left:-9999px;top:0;z-index:20;padding:12px 18px;background:var(--binde);color:#fff}.skip:focus{left:0}
 .klein{font-size:15px;line-height:1.5;color:var(--leise);max-width:72ch}
@@ -186,7 +188,8 @@ details>div{padding:14px 0 20px;max-width:66ch}
 .site-footer{margin-top:112px;border-top:3px solid var(--ink);padding:48px 0 32px;font-size:15px}
 .foot-grid{display:grid;grid-template-columns:1.5fr 1.25fr .9fr 1.2fr;gap:40px}
 .foot-brand>p{margin:14px 0;max-width:36ch}
-.foot-col a,.foot-contact>*{display:flex;align-items:center;min-height:44px;line-height:1.35}
+.foot-contact>*{display:flex;align-items:center;min-height:44px;line-height:1.35}
+.foot-col a,.foot-contact .route-link{display:block;min-height:44px;padding:11px 0;line-height:1.4}
 .foot-col a{color:var(--ink);text-decoration-color:var(--rand)}
 .foot-contact svg{flex:none;width:20px;height:20px;margin-right:8px}
 .foot-bewerten{margin-top:24px!important}
@@ -231,7 +234,8 @@ h1{font-size:clamp(30px,10.1vw,42px)}h2{font-size:27px}h3,.termin-info b,.schrit
 .g-ausbildung,.g-fortbildung{padding-bottom:50px}
 .g-ausbildung .gefach-text{max-width:none}.gefach h3{font-size:21px}
 .gefach .gefach-preis{align-self:start;padding-bottom:16px}.gefach .preis{font-size:42px}
-.gefach img,.g-ausbildung img,.g-fortbildung img{position:static;width:auto;height:auto;max-width:min(100%,40vw);max-height:190px;margin-top:12px}
+/* Breite steht vor dem Laden fest, sonst springt die Liste */
+.gefach img,.g-ausbildung img,.g-fortbildung img{position:static;width:min(var(--b),100%,40vw,190px*var(--v));height:auto;margin-top:12px}
 .giebel{margin-bottom:-1px}
 .region-raster{gap:20px}
 .wege li{grid-template-columns:minmax(0,1fr) auto;gap:0 12px;padding-bottom:12px}.wege a{min-height:46px;padding:8px 0 7px;font-size:19px}.gaenge{grid-row:2;grid-column:1/-1}.gaenge:not([style]){display:none}

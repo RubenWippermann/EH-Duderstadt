@@ -196,7 +196,10 @@
     EHBK: 'kompakter Abendkurs', BH: 'ca. 4 Stunden · Theorie & Praxis', NFT: '4 Stunden · praxisorientiert', LK1: '3 Tage', LK2: '4 Tage',
     LKF: '16 Unterrichtseinheiten · 2 Tage', BSG: '63 UE zzgl. Prüfung (i. d. R. 8 UE)', BSA: '32 UE zzgl. Prüfung (i. d. R. 8 UE)', SanH: '6 Tage',
     LBEH: 'mind. 120 UE · 14 Tage', LBEHF: '24 Unterrichtseinheiten · 3 Tage', LKBSQ: '16 Unterrichtseinheiten · 2 Tage', LKBSAS: '8 Unterrichtseinheiten · 1 Tag' };
-  function dauerSmall(k) { var d = DAUER[k.kursart]; return d ? '<small class="termin-dauer">' + esc(d) + '</small>' : ''; }
+  // Tag und Monat, Zahl und Einheit bleiben zusammen; umbrochen wird nur nach dem Gedankenstrich (wie _fest/_ue in build.py)
+  function fest(s) { return s.replace(/ /g, '\u00a0').replace(/\u00a0–\u00a0/g, '\u00a0– '); }
+  function ue(s) { return s.replace(/(\d) (?=(?:Unterrichtseinheiten|UE|Tage?)\b)/g, '$1\u00a0'); }
+  function dauerSmall(k) { var d = DAUER[k.kursart]; return d ? '<small class="termin-dauer">' + ue(esc(d)) + '</small>' : ''; }
 
   /* ---------- Rendering einer Termin-Zeile ---------- */
   /* ---------- Kursart-Farben (zentral): Farbe nur als Akzent, Name steht immer dabei ----------
@@ -265,8 +268,8 @@
     var streifen = '<span class="termin-streifen" aria-hidden="true" style="background:' + farbe + '"></span>';
     var artMarke = '<small class="termin-art" style="--kc:' + farbe + '">' + esc(artKurz(k)) + '</small>';
     var inner = streifen +
-      '<span class="termin-date"><b>' + fmtRange(k) + '</b>' + (zeit ? '<small>' + zeit + '</small>' : '') + '</span>' +
-      '<span class="termin-info">' + artMarke + '<b>' + esc(titelAnzeige(k.titel)) + '</b><small>' + tags.filter(Boolean).map(esc).join(' · ') + '</small>' + dauerSmall(k) + '<small class="termin-veranst">Veranstalter und Vertragspartner: ' + esc(veranstalterName(k) || 'siehe Buchungsseite') + ' – Impressum, AGB und Widerruf unter der Liste</small></span>' +
+      '<span class="termin-date"><b>' + fest(fmtRange(k)) + '</b>' + (zeit ? '<small>' + zeit + '</small>' : '') + '</span>' +
+      '<span class="termin-info">' + artMarke + '<b>' + ue(esc(titelAnzeige(k.titel))) + '</b><small>' + tags.filter(Boolean).map(esc).join(' · ') + '</small>' + dauerSmall(k) + '<small class="termin-veranst">Veranstalter und Vertragspartner: ' + esc(veranstalterName(k) || 'siehe Buchungsseite') + ' – Impressum, AGB und Widerruf unter der Liste</small></span>' +
       '<span class="termin-meta"><b>' + preis + '</b><small>' + (voll ? 'Ausgebucht' : frei) + '</small></span>';
 
     if (voll) {
