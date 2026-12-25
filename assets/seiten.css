@@ -220,6 +220,7 @@ main .kal-chip{padding:2px 5px;border-left-width:2px;font-size:14px}main .kal-ag
 
 @media(max-width:1239px){.kopf-text h1{font-size:clamp(38px,4.4vw,52px)}.kopf-raster{gap:40px}
 .kurs-card{grid-template-columns:120px minmax(0,1fr) 170px 100px;column-gap:20px}.kurs-card .k-bild{width:120px;height:90px}}
+@media(min-width:900px) and (max-width:1239px){.page-hero:not(.kopf-recht) .kopf-bild .motiv{width:100%;height:auto;max-height:100%}}
 @media(max-width:899px){
 .page-hero+section,.page-hero+article,article+section{margin-top:64px}
 .kopf-raster{grid-template-columns:minmax(0,1fr);gap:0;min-height:0}
@@ -253,5 +254,5 @@ body:has(.sticky-cta){padding-bottom:calc(67px + env(safe-area-inset-bottom))}}
 @media(max-width:359px){.kurs-card{grid-template-columns:76px minmax(0,1fr) auto;column-gap:12px}.kurs-card .k-bild{width:76px;height:57px}}
 /* Der Bildhinweis braucht hier zwei Zeilen */
 @media(max-width:379px){.page-hero.mit-figur{--unter:58px}}
-@media(max-width:560px){html{scroll-padding-bottom:84px}.kopf-text h1.lang{font-size:clamp(25px,7.5vw,32px)}}
+@media(max-width:560px){html{scroll-padding-bottom:84px}body:has(form :is(textarea,select,input:not([type=checkbox],[type=radio])):focus) .sticky-cta{visibility:hidden}.kopf-text h1.lang{font-size:clamp(25px,7.5vw,32px)}}
 @media print{.site-header,.sticky-cta,.kopf-bild,.kopf-weg,.btn,button,form{display:none!important}.page-hero{border:0}.blatt .antwort{border-color:#000}}
