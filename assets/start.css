@@ -103,7 +103,7 @@ html:not(.js) .zahl{display:none}.zahl{visibility:hidden}.zahl.da{visibility:vis
 .schritte b{display:block;margin-bottom:4px;font:400 21px/1.28 var(--titel)}
 .schritte b:before{content:counter(s) ". "}
 
-/* Zwei Wege: 15 km oder 0 km */
+/* Zwei Wege: 16 km oder 0 km */
 .wohin-raster{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1.2fr);gap:40px;margin-top:36px}
 .riese{font:400 104px/1 var(--titel);color:var(--link);white-space:nowrap;margin-left:-.04em}
 .weg-karte h3{margin:18px 0 8px}.weg-karte a{display:block;padding:11px 0}
