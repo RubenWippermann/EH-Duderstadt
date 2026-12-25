@@ -9,8 +9,8 @@
 
 /* ---------- Seitenkopf: Text links, rechts eine Zeichnung mit der Binde; beide stehen auf derselben Bodenlinie ---------- */
 .nav-links a[aria-current]{color:var(--link);text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.4em}
-.page-hero{position:relative;overflow:hidden;overflow:clip;padding-bottom:36px}
-.kopf-raster:after{content:"";position:absolute;left:0;right:0;bottom:36px;border-bottom:2.5px solid var(--ink)}
+.page-hero{position:relative;overflow:hidden;overflow:clip;--unter:36px;padding-bottom:var(--unter)}
+.kopf-raster:after{content:"";position:absolute;left:0;right:0;bottom:var(--unter);border-bottom:2.5px solid var(--ink)}
 .page-hero+section,.page-hero+article{margin-top:60px}
 main>article>section:first-child,article>.page-hero{margin-top:0}article+section{margin-top:112px}
 .kopf-raster{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:56px;min-height:400px}
@@ -22,7 +22,7 @@ main :is(h1,h2,h3){hyphens:auto;hyphenate-limit-chars:18 8 8;-webkit-hyphenate-l
 .kopf-text>p:not([class]),.kopf-text .lead{font-size:19px;line-height:1.5}
 .art{color:var(--leise);font-size:15px;line-height:1.45}
 .crumbs{display:flex;flex-wrap:wrap;align-items:center;gap:0 8px;margin-bottom:10px;font-size:15px;line-height:1.3;color:var(--leise)}
-.crumb-sep{margin-left:-4px}.crumbs a{display:inline-flex;align-items:center;min-width:44px;min-height:44px;color:var(--leise)}
+.crumbs a{display:inline-flex;align-items:center;min-height:44px;margin:0 -6px;padding:0 6px;color:var(--leise)}
 .hero-actions,.cta-actions{display:flex;flex-wrap:wrap;gap:12px}
 .kopf-text .hero-actions{margin-top:26px}
 .hero-actions~p{font-size:15px;line-height:1.5}
@@ -45,7 +45,7 @@ main :is(h1,h2,h3){hyphens:auto;hyphenate-limit-chars:18 8 8;-webkit-hyphenate-l
 .kopf-recht .kopf-raster{grid-template-columns:minmax(0,1fr) 200px}.kopf-recht .kopf-bild{height:72px}.kopf-recht .kopf-text{max-width:none}
 .kopf-ort .kopf-raster{grid-template-columns:minmax(0,1fr);gap:0;min-height:0}.kopf-ort .kopf-text{max-width:820px;padding-bottom:28px}
 .kopf-weg{display:flex;flex-direction:column}
-.kopf-weg .klein{order:-1;margin-bottom:6px}.kopf-weg .klein b{color:var(--ink)}
+.kopf-weg .klein{margin-bottom:6px}.kopf-weg .klein b{color:var(--ink)}
 .wegzeile{display:flex;align-items:flex-end;gap:14px}
 .wegzeile .motiv{position:static;flex:none;height:150px}
 .wegzeile .gaenge{flex:0 1 calc(var(--n)*4.2%);width:auto;margin:0 0 10px 6px}
@@ -81,14 +81,14 @@ main :is(p,li,td) a{overflow-wrap:break-word}.legal a{overflow-wrap:anywhere}mai
 .note.kurs-naehe>h2{font-size:27px;margin:0}
 /* Lange Texte am Rechner: Überschriften links, Text rechts */
 @media(min-width:900px){
-.wrap.prose,.section>.wrap:has(>.faq),.section>.wrap:not(.prose)>.note:has(>b:first-child,>h2){display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);column-gap:48px}
-.section>.wrap:not(.prose)>.note:has(>b:first-child,>h2){padding:24px 0}
-.wrap.prose>*,.section>.wrap:not(.prose)>.note:has(>b:first-child,>h2)>*{grid-column:2}
-.wrap.prose>h2,.section>.wrap:not(.prose)>.note:has(>b:first-child,>h2)>:is(b,h2):first-child{grid-column:1;grid-row:span 3;margin-bottom:0;text-wrap:balance}.wrap.prose>h2{font-size:30px;line-height:1.2}
+.wrap.prose,.section>.wrap.mit-fragen,.section>.wrap:not(.prose)>.note:is(.mit-titel,.kurs-naehe){display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);column-gap:48px}
+.section>.wrap:not(.prose)>.note:is(.mit-titel,.kurs-naehe){padding:24px 0}
+.wrap.prose>*,.section>.wrap:not(.prose)>.note:is(.mit-titel,.kurs-naehe)>*{grid-column:2}
+.wrap.prose>h2,.section>.wrap:not(.prose)>.note:is(.mit-titel,.kurs-naehe)>:is(b,h2):first-child{grid-column:1;grid-row:span 3;margin-bottom:0;text-wrap:balance}.wrap.prose>h2{font-size:30px;line-height:1.2}
 .wrap.prose>h2:not(:first-child),.wrap.prose>h2:not(:first-child)+*{margin-top:56px}.wrap.prose>h2:first-child+*{margin-top:4px}.wrap.prose>h2:not(:first-child)+*{padding-top:4px}
-.section>.wrap:has(>.faq)>.section-head{display:block}.section-head+.faq{max-width:none}
-.section>.wrap:has(>.faq)>:not(.section-head){grid-column:2}
-.section>.wrap:has(>.faq) h2{font-size:30px}.note>.cta-actions{margin-top:16px}
+.section>.wrap.mit-fragen>.section-head{display:block}.section-head+.faq{max-width:none}
+.section>.wrap.mit-fragen>:not(.section-head){grid-column:2}
+.section>.wrap.mit-fragen h2{font-size:30px}.note>.cta-actions{margin-top:16px}
 }
 
 /* Übersichten: eine Zeile je Eintrag statt Kartenraster */
@@ -96,7 +96,7 @@ main :is(p,li,td) a{overflow-wrap:break-word}.legal a{overflow-wrap:anywhere}mai
 .card{color:var(--ink);text-decoration:none}
 :is(.grid,.cards-center)>.card:not(.kurs-card){display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:6px 48px;padding:18px 0;border-top:1px solid var(--linie)}
 :is(.grid,.cards-center)>.card:not(.kurs-card)>*{grid-column:2;margin:0}:is(.grid,.cards-center)>.card:not(.kurs-card)>h3{grid-column:1;grid-row:1/span 6;text-wrap:balance}
-@media(min-width:900px){.cards-center>.card:has(>.mt-2){grid-template-columns:minmax(0,4fr) minmax(0,4fr) minmax(0,4fr);align-items:center}.cards-center>.card:has(>.mt-2)>*{grid-column:auto;grid-row:auto}}
+@media(min-width:900px){.cards-center>.card.mit-ziel{grid-template-columns:minmax(0,4fr) minmax(0,4fr) minmax(0,4fr);align-items:center}.cards-center>.card.mit-ziel>*{grid-column:auto;grid-row:auto}}
 a.card h3{text-decoration:underline;text-decoration-color:var(--rand);text-decoration-thickness:1px;text-underline-offset:.18em}
 a.card:hover h3{text-decoration-thickness:2px}
 a.card .k-more,a.card>.mt-2{color:var(--link);font-weight:650;font-size:16px}
@@ -119,7 +119,7 @@ a.card .k-more,a.card>.mt-2{color:var(--link);font-weight:650;font-size:16px}
 .kurs-card .k-foot{display:contents}.k-price{grid-area:p;font:400 26px/1.15 var(--titel);color:var(--link)}.k-price small{display:block;margin-top:4px;font:15px/1.4 InterVar,"InterVar Fallback",Arial,sans-serif;color:var(--leise)}
 .kurs-card .k-more{grid-area:m;display:flex;align-items:center;justify-content:center;min-height:44px;border:2px solid var(--rand);border-radius:6px;font-size:16px}
 .kurs-card:hover .k-more{background:var(--binde);border-color:var(--binde);color:#fff}
-.kurs-card:not(:has(.k-bild)){grid-template-columns:minmax(0,1fr) 210px 104px;grid-template-areas:"h p m" "t p m" "u p m"}
+.kurs-card.ohne-bild{grid-template-columns:minmax(0,1fr) 210px 104px;grid-template-areas:"h p m" "t p m" "u p m"}
 
 /* Knöpfe tragen die Form der Startseite */
 .btn,.chip{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:10px 22px;border:2px solid var(--rand);border-radius:6px;background:var(--bg);color:var(--link);font:650 17px/1.25 InterVar,"InterVar Fallback",Arial,sans-serif;text-align:center;text-decoration:none;cursor:pointer}
@@ -224,7 +224,7 @@ main .kal-chip{padding:2px 5px;border-left-width:2px;font-size:14px}main .kal-ag
 .kopf-text{padding:4px 0 24px;max-width:none}.kopf-text h1{font-size:clamp(29px,8.8vw,38px)}
 .kopf-text>p:not([class]),.kopf-text .lead,.lead{font-size:17px}
 .kopf-bild{height:170px}.mit-figur .kopf-bild{height:auto;padding-top:26px}.mit-figur .motiv{height:min(100%,290px)}
-.kopf-bild figure{position:relative;width:min(100%,360px);margin-left:auto}.kopf-bild .bild-hinweis{left:0;right:auto;font-size:14px}
+.kopf-bild figure{position:relative;width:min(100%,360px);margin-left:auto}.kopf-bild .bild-hinweis{left:0;right:auto;width:max-content;max-width:calc(100vw - 40px);white-space:normal;text-wrap:balance;font-size:14px}
 .kopf-ratgeber .motiv,.kopf-ratgeber.mit-figur .motiv{height:170px;right:-20px}.kopf-ratgeber:not(.mit-figur) .kopf-bild{height:40px}
 .kopf-recht h1{font-size:clamp(22px,7.6vw,38px)}.kopf-ratgeber.mit-figur figure{right:auto;margin:0;width:calc(100% - 76px)}.kopf-team.mit-figur .kopf-bild{height:auto;padding-top:120px}.kopf-team.mit-figur .motiv{height:100%}.kopf-team figure{left:auto;right:auto;margin-right:max(0px,min(5vw,100vw - 420px))}
 .kopf-recht .kopf-raster{grid-template-columns:minmax(0,1fr)}.kopf-recht .kopf-bild{height:52px}
@@ -232,12 +232,12 @@ main .kal-chip{padding:2px 5px;border-left-width:2px;font-size:14px}main .kal-ag
 .section>.wrap>h2,.section-head h2,.prose h2,.split h2{font-size:27px}
 .section-head{grid-template-columns:minmax(0,1fr);gap:6px;margin-bottom:20px}
 .prose h2,.split .checks+h2{margin-top:40px}
-.split,#ueber-uns-block .prose{grid-template-columns:minmax(0,1fr);gap:40px}#ueber-uns-block .prose{gap:0}#ueber-uns-block .prose>*{grid-column:1;grid-row:auto}#ueber-uns-block .prose>figure+*{margin-top:28px}#ueber-uns-block .prose>figure{margin:14px 0 8px}
+.split,#ueber-uns-block .prose{grid-template-columns:minmax(0,1fr);gap:40px}#ueber-uns-block .prose{gap:0}#ueber-uns-block .prose>*{grid-column:1;grid-row:auto}#ueber-uns-block .prose>figure+*{margin-top:28px}#ueber-uns-block .prose>figure{grid-row:auto;margin:20px 0 0}
 :is(.grid,.cards-center)>.card:not(.kurs-card),.cta-band{grid-template-columns:minmax(0,1fr)}:is(.grid,.cards-center)>.card:not(.kurs-card)>*,:is(.grid,.cards-center)>.card:not(.kurs-card)>h3,.cta-band .cta-actions{grid-column:1;grid-row:auto}
 .grid.g4{grid-template-columns:minmax(0,1fr)}
 .cta-band{gap:14px;padding:28px 0}
-.kurs-card,.kurs-card:not(:has(.k-bild)){grid-template-columns:92px minmax(0,1fr) auto;grid-template-areas:"b h h" "t t t" "u u u" "p p m";gap:6px 14px;padding:18px 0}
-.kurs-card>h3{align-self:center}.kurs-card .k-bild{width:92px;height:69px}.kurs-card:not(:has(.k-bild)){grid-template-areas:"h h h" "t t t" "u u u" "p p m"}
+.kurs-card,.kurs-card.ohne-bild{grid-template-columns:92px minmax(0,1fr) auto;grid-template-areas:"b h h" "t t t" "u u u" "p p m";gap:6px 14px;padding:18px 0}
+.kurs-card>h3{align-self:center}.kurs-card .k-bild{width:92px;height:69px}.kurs-card.ohne-bild{grid-template-areas:"h h h" "t t t" "u u u" "p p m"}
 .kurs-card .k-more{padding:0 18px}.k-price{padding-top:6px}
 .form-card,.ta-form.form-card{padding:20px 16px}
 .tf-count{margin-left:0}
@@ -248,4 +248,6 @@ main .kal-chip{padding:2px 5px;border-left-width:2px;font-size:14px}main .kal-ag
 .sticky-cta{position:fixed;left:0;right:0;bottom:0;z-index:9;display:block;padding:8px 20px calc(8px + env(safe-area-inset-bottom));border-top:1px solid var(--linie);background:var(--bg)}
 .sticky-cta a{display:flex;align-items:center;justify-content:center;min-height:50px;border-radius:6px;background:var(--binde);color:#fff;font-weight:650;text-decoration:none}
 body:has(.sticky-cta){padding-bottom:calc(67px + env(safe-area-inset-bottom))}}
+/* Der Bildhinweis braucht hier zwei Zeilen */
+@media(max-width:379px){.page-hero.mit-figur{--unter:58px}}
 @media print{.site-header,.sticky-cta,.kopf-bild,.kopf-weg,.btn,button,form{display:none!important}.page-hero{border:0}.blatt .antwort{border-color:#000}}
