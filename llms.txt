@@ -18,7 +18,7 @@ Ausführliche Fassung: https://www.erstehilfe-duderstadt.de/llms-full.txt
 - Zweigniederlassung: Worbiser Straße 2, 37115 Duderstadt
 - Telefon: +49 5527 7488495 · E-Mail: info@erstehilfe-duderstadt.de
 - Offene Kurse finden in Worbis (Leinefelde-Worbis) statt; Zugang über Parkplatz/Hintereingang.
-- Kurse vor Ort bei euch im Betrieb, in der Regel 10 bis 15 Teilnehmende je Kurs, mit Ausbildungshelfer bis 20.
+- Kurse vor Ort bei euch im Betrieb, höchstens 20 Personen je Kurs, beim Kurs Erste Hilfe für Babys und Kleinkinder höchstens 30.
 
 ## Kursformate
 - [Erste-Hilfe-Ausbildung (EHA)](https://www.erstehilfe-duderstadt.de/kurse/erste-hilfe-ausbildung/): Der Grundkurs — für Führerschein, Betrieb und Alltag. 9 Unterrichtseinheiten · 1 Tag, ab 30 €.
@@ -72,7 +72,7 @@ Ausführliche Fassung: https://www.erstehilfe-duderstadt.de/llms-full.txt
 - [Ratgeber: Brandfall im Betrieb: Alarmieren, Räumen, Sammeln](https://www.erstehilfe-duderstadt.de/ratgeber/brandfall-alarmieren-raeumen-sammeln/) — Brandfall im Betrieb: alarmieren, warnen, räumen, Sammelplatz, Fluchtwege, Ortsangabe am Telefon
 - [Ratgeber: Unfall auf Hof, Feld und Waldweg: Notruf und Ersthilfe](https://www.erstehilfe-duderstadt.de/ratgeber/unfall-hof-feld-waldweg-notruf-ersthilfe/) — Unfall auf Hof, Feld, Waldweg: Ort beschreiben, Einweiser, Zufahrt, Eigenschutz, Blutung, Warmhalten
 - [Ratgeber: Notfall bei der Wanderung im Südharz: Ersthilfe und Notruf](https://www.erstehilfe-duderstadt.de/ratgeber/notfall-wanderung-harz-rand-suedharz/) — Notfall beim Wandern im Südharz: Vorbereitung, Notruf ohne Netz, Ersthilfe, Warmhalten, Gruppen
-- [Ratgeber: Erste-Hilfe-Kurs im Betrieb planen: Ablauf in Duderstadt](https://www.erstehilfe-duderstadt.de/ratgeber/inhouse-kurs-duderstadt-planen-ablauf/) — Erste-Hilfe-Kurs im Betrieb planen: Gruppengröße bis 20, Termin, Raum, Material, Anfrage, Abrechnung
+- [Ratgeber: Erste-Hilfe-Kurs im Betrieb planen: Ablauf in Duderstadt](https://www.erstehilfe-duderstadt.de/ratgeber/inhouse-kurs-duderstadt-planen-ablauf/) — Erste-Hilfe-Kurs im Betrieb planen: Gruppengröße höchstens 20 Personen, Termin, Raum, Material, Anfrage, Abrechnung
 - [Ratgeber: Offene Kurse in Worbis buchen: Ablauf und Vertragspartner](https://www.erstehilfe-duderstadt.de/ratgeber/offene-kurse-worbis-buchen-vertragspartner/) — Offene Kurse in Worbis buchen: Terminzeile, Preis je Termin, Warteliste, Veranstalter BWW UG als Vertragspartner
 - [Firmenprofil / Faktenblatt (PDF)](https://www.erstehilfe-duderstadt.de/firmenprofil.pdf) — kompaktes Faktenblatt zu Angebot, Standorten und Preisen
 - [Kontakt](https://www.erstehilfe-duderstadt.de/kontakt/)
