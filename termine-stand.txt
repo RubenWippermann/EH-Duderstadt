@@ -1,7 +1,7 @@
-2026-12-29T09:19:48+00:00	76
+2026-12-31T22:38:43+00:00	76
 # startdate_ausgezeichnet=ja
-# bewegung_zuletzt=2026-12-22
-# unveraendert_seit_tagen=7
+# bewegung_zuletzt=2026-12-31
+# unveraendert_seit_tagen=0
 # spaetester_termin=2027-12-19
 # quelle=https://software-wippermann.de/api/kurse?org=bww
 # Regel: Ist die Zeit oben älter als 48 Stunden, sind die Termine nicht mehr
